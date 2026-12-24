@@ -1,5 +1,6 @@
 import { I } from './icons.js';
-import { mountPerchedCat, bindMotion } from './vpa.js';
+import { bindMotion } from './vpa.js';
+import { nuoiMeo } from './meo.js';
 // Văn phòng 3D: hình khối và ánh sáng tính sẵn từ Blender (tools/), ở đây chỉ hiển thị và cho thao tác.
 import * as T from 'three';
 import { P, ORDER, FACE } from './data.js';
@@ -53,14 +54,14 @@ nav.innerHTML = ORDER.map(id => `<li><button data-id="${id}" class="${TONE[id]}"
 const tile = (attr, icon, label, c = '') => `<button class="rb-dock-item ${c}" ${attr} aria-label="${label}">${icon}<span class="rb-dock-tip">${label}</span><span class="rb-dock-dot"></span></button>`, sep = c => `<span class="rb-dock-sep ${c}"></span>`;
 dock.innerHTML = tile('data-back', I.home, 'Toàn phòng') + sep('') + ORDER.map(id => tile(`data-id="${id}"`, I[id], P[id].name, TONE[id])).join('') + sep('pc') + tile('data-cam="left"', I.left, 'Xoay trái', 'pc') + tile('data-cam="right"', I.right, 'Xoay phải', 'pc') + tile('data-cam="out"', I.minus, 'Thu nhỏ', 'pc') + tile('data-cam="in"', I.plus, 'Phóng to', 'pc') + sep('pc') + tile('data-cat', I.cat, 'Gọi mèo pixel', 'pc');
 pins.innerHTML = ORDER.map((id, i) => `<div class="${TONE[id]}"><button data-id="${id}" class="pin-badge${i ? '' : ' hub-pin'}"><i class="dot"></i>Bàn 0${i + 1} · ${P[id].desk}${i ? '' : ' <span class="pin-sub">Vào xem →</span>'}</button></div>`).join(''); ORDER.forEach((id, i) => { PIN[id] = pins.children[i]; });
-mountPerchedCat($('#cat')); bindMotion();
+const nghe = nuoiMeo($('#cat')); bindMotion();
 let tour = 0; const stopTour = () => { if (!tour) return; clearInterval(tour); tour = 0; document.body.classList.remove('tour'); };
 const startTour = () => { let i = 0; document.body.classList.add('tour'); go(ORDER[0]); tour = setInterval(() => { if (++i < 5) { go(ORDER[i]); return; } stopTour(); go(null); }, 5200); };
 const mark = () => dock.querySelectorAll('[data-id], [data-back]').forEach(e => e.classList.toggle('on', (e.dataset.id || null) === place));
 function go(id, push = true) {
   place = id; close = false; home.hidden = !!id; info.hidden = !id; document.body.dataset.at = id || ''; hint.hidden = true;
   if (id) { const p = P[id], i = ORDER.indexOf(id); const nx = ORDER[(i + 1) % 5], pv = ORDER[(i + 4) % 5]; info.classList.remove(...Object.values(TONE)); info.classList.add(TONE[id]); info.innerHTML = `<div class="bar"><button class="btn-subtle" data-back>${I.back}Toàn phòng</button><button class="btn-subtle stop" data-tour>${I.stop}Dừng</button><span class="tag neutral">Bàn ${i + 1} / 5</span></div><div class="smooth-meter thin"><i class="terra"></i></div><button class="shot" data-screen aria-label="Lại gần màn hình"><img src="shots/${id}.webp" alt="Giao diện ${p.name}" width="1280" height="800"></button><div><h2><i>${I[id]}</i>${p.name}</h2><p class="kind">${p.kind}</p></div><p>${p.text}</p><p class="here">${p.here}</p><div class="chips">${p.tech.split(', ').map(t => `<span class="tag neutral">${t}</span>`).join('')}</div><div class="studio-actions"><a class="btn-primary" href="${p.go[1]}">${p.more ? I.play : I.code}${p.go[0]}</a><button class="btn-secondary scr" data-screen>${I.screen}<span>Xem màn hình</span></button>${p.more ? `<a class="btn-secondary" href="${p.more[1]}">${I.code}${p.more[0]}</a>` : ''}</div><div class="pn"><button class="ghost-trigger" data-id="${pv}">${I.back}${P[pv].name}</button><button class="ghost-trigger" data-id="${nx}">${P[nx].name}${I.next}</button></div>`; info.scrollTop = 0; aim(spot(id)); const b = p.box; focus = [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2, Math.hypot(b[1][0] - b[0][0], b[1][1] - b[0][1]) / 2 + .1]; }
-  else aim(HOME); mark(); if (push) history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
+  else aim(HOME); mark(); nghe(place); if (push) history.replaceState(null, '', id ? '#' + id : location.pathname + location.search);
 }
 let focus = [0, 0, 3], hover = null; const hint = $('#hint');
 const toScreen = () => { close = !close; const b = info.querySelector('.scr span'); if (b) b.textContent = close ? 'Lùi ra' : 'Xem màn hình'; aim(close ? screenSpot(place) : spot(place), 3.6); };
