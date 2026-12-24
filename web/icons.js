@@ -1,0 +1,15 @@
+const s = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const eyes = '<circle cx="9.4" cy="10.2" r="1" fill="currentColor" stroke="none"/><circle cx="14.6" cy="10.2" r="1" fill="currentColor" stroke="none"/>';
+export const I = {
+  vanphongai: s('<circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="1.8"/><circle cx="5" cy="17" r="1.8"/><circle cx="19" cy="17" r="1.8"/><path d="M12 5.8V9M6.6 16l2.8-2.3M17.4 16l-2.8-2.3"/>'),
+  thuky: s('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2Z"/><path d="M9.5 8h5M9.5 12h5"/>'),
+  trainai: s('<path d="M12 6.5C10 5 7 4.6 3.5 5v13.5c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5C17 4.6 14 5 12 6.5ZM12 6.5V20"/>'),
+  projtt: s('<path d="M4 5h16v11H11l-4.5 4v-4H4Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/>'),
+  kurotsuki: s('<path d="M19.5 14.5A8.5 8.5 0 1 1 10 4a6.8 6.8 0 0 0 9.5 10.5Z"/><path d="M17 4v4M15 6h4"/>'),
+  home: s('<path d="M4 11.5 12 4l8 7.5M6 10v10h12V10"/>'), back: s('<path d="M19 12H5M11 6l-6 6 6 6"/>'), next: s('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  plus: s('<path d="M12 5v14M5 12h14"/>'), minus: s('<path d="M5 12h14"/>'), left: s('<path d="M4 5v5h5"/><path d="M4.6 10A8 8 0 1 1 4 13.5"/>'), right: s('<path d="M20 5v5h-5"/><path d="M19.4 10A8 8 0 1 0 20 13.5"/>'),
+  sun: s('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>'), moon: s('<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5Z"/>'),
+  cat: s(`<path d="M4.8 9.2 5.6 3.8l4.1 2.9a7.6 7.6 0 0 1 4.6 0l4.1-2.9.8 5.4a7.3 7.3 0 0 1-14.4 0Z"/>${eyes}<path d="m12 15.8-1.9 2.9L12 21l1.9-2.3Z" fill="currentColor" stroke="none"/>`),
+  play: s('<path d="M7 4.5v15l12-7.5Z"/>'), stop: s('<rect x="6" y="6" width="12" height="12" rx="1.5"/>'), screen: s('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/>'),
+  code: s('<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/>'), bag: s('<path d="M5 8h14l-1 12H6ZM9 8a3 3 0 0 1 6 0"/>'),
+};
