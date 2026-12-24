@@ -1,3 +1,79 @@
-<p align="center"><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/hero-mobile.webp"><img src="assets/hero-desk.webp" width="100%" align="top" alt="Trần Nhật Thịnh, ứng dụng AI và fullstack web. Bản đồ mã nguồn dạng bộ não bằng sao, dựng từ 4.096 nút và 7.846 mối nối do graphify đọc ra. Năm vùng là năm dự án: ThuKy, TrainAI, ProjTT, VanPhongAI, KuroTsuki Pixel."></picture><a href="https://thinh065.github.io/kurotsuki-pixel-vfx-showcase/"><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/btn-play-mobile.webp"><img src="assets/btn-play-desk.webp" width="33.3333%" align="top" alt="Chạy thử KuroTsuki"></picture></a><a href="https://trannhatthinh.itch.io/"><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/btn-store-mobile.webp"><img src="assets/btn-store-desk.webp" width="33.3333%" align="top" alt="Cửa hàng itch.io"></picture></a><a href="https://github.com/Thinh065?tab=repositories"><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/btn-repos-mobile.webp"><img src="assets/btn-repos-desk.webp" width="33.3333%" align="top" alt="Tất cả mã nguồn"></picture></a><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/a-mobile.webp"><img src="assets/a-desk.webp" width="100%" align="top" alt="ThuKy, trợ lý giấy tờ văn phòng. Đọc hóa đơn và hợp đồng tiếng Việt, kể cả ảnh scan. Thông tin cá nhân được che ngay trên máy trước khi gọi AI. Python, FastAPI, Next.js, React, TypeScript, OCR, MCP, Supabase, n8n."></picture><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/b1-mobile.webp"><img src="assets/b1-desk.webp" width="4.5%" align="top" alt=""></picture><a href="https://github.com/Thinh065/ThuKy"><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/b2-mobile.webp"><img src="assets/b2-desk.webp" width="37.1666%" align="top" alt="Xem mã nguồn ThuKy"></picture></a><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/b3-mobile.webp"><img src="assets/b3-desk.webp" width="58.3333%" align="top" alt=""></picture><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/c-mobile.webp"><img src="assets/c-desk.webp" width="100%" align="top" alt="TrainAI, hỏi đáp trên tài liệu: trả lời câu hỏi từ PDF tiếng Việt và ghi rõ trang nguồn, soát bài thuyết trình để tìm slide nói ngược nhau. ProjTT, chat với nhiều mô hình AI, kèm bot tư vấn tuyển sinh trả lời từ tài liệu thật của trường."></picture><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/d1-mobile.webp"><img src="assets/d1-desk.webp" width="4.5%" align="top" alt=""></picture><a href="https://github.com/Thinh065/TrainAI"><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/d2-mobile.webp"><img src="assets/d2-desk.webp" width="42.5%" align="top" alt="Xem mã nguồn TrainAI"></picture></a><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/d3-mobile.webp"><img src="assets/d3-desk.webp" width="6%" align="top" alt=""></picture><a href="https://github.com/Thinh065/ProjTT"><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/d4-mobile.webp"><img src="assets/d4-desk.webp" width="42.5%" align="top" alt="Xem mã nguồn ProjTT"></picture></a><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/d5-mobile.webp"><img src="assets/d5-desk.webp" width="4.5%" align="top" alt=""></picture><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/e1-mobile.webp"><img src="assets/e1-desk.webp" width="50%" align="top" alt="VanPhongAI, harness cho đội AI viết code. Claude lập kế hoạch và duyệt, nhiều thợ Codex làm song song, mỗi thợ một nhánh Git riêng. Đạt kiểm tra mới gộp, chủ dự án đồng ý mới vào nhánh chính."></picture><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/e2-mobile.webp"><img src="assets/e2-desk.webp" width="50%" align="top" alt="KuroTsuki Pixel, hiệu ứng pixel 64×64 khớp từng khung hình với âm thanh stereo, có sẵn bộ nạp cho Unity và Godot."></picture><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/f1-mobile.webp"><img src="assets/f1-desk.webp" width="4.5%" align="top" alt=""></picture><a href="https://github.com/Thinh065/VanPhongAI"><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/f2-mobile.webp"><img src="assets/f2-desk.webp" width="42.5%" align="top" alt="Xem mã nguồn VanPhongAI"></picture></a><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/f3-mobile.webp"><img src="assets/f3-desk.webp" width="6%" align="top" alt=""></picture><a href="https://thinh065.github.io/kurotsuki-pixel-vfx-showcase/"><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/f4-mobile.webp"><img src="assets/f4-desk.webp" width="42.5%" align="top" alt="Chạy thử KuroTsuki trên web"></picture></a><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/f5-mobile.webp"><img src="assets/f5-desk.webp" width="4.5%" align="top" alt=""></picture><picture><source media="(max-width: 600px), (min-width: 768px) and (max-width: 900px)" srcset="assets/g-mobile.webp"><img src="assets/g-desk.webp" width="100%" align="top" alt=""></picture></p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/office/phong-toi.webp"><img src="assets/office/phong-sang.webp" width="100%" alt="Trần Nhật Thịnh. Văn phòng 3D nhìn từ trên xuống: bốn bàn làm việc sát tường, một bàn tròn có bốn người, một con mèo pixel trên sàn"></picture>
 
-<p align="center"><sub>Ảnh chụp ứng dụng dùng dữ liệu mẫu. VanPhongAI phát triển tiếp từ <a href="https://github.com/vinaichatbot-rgb/van-phong-ao-3d">van-phong-ao-3d</a> (giấy phép MIT).</sub></p>
+Mình làm ứng dụng AI và fullstack web. Mỗi bàn trong văn phòng này là một dự án mình đang làm, bạn có thể mở ra, xoay phòng và ghé từng bàn.
+
+<a href="https://thinh065.github.io/Thinh065/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/office/mo-toi.webp"><img src="assets/office/mo-sang.webp" height="52" alt="Mở văn phòng 3D"></picture></a>
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/office/vanphongai-toi.webp"><img src="assets/office/vanphongai-sang.webp" align="left" width="36%" alt="Bàn tròn có Claude áo cam đứng cạnh bảng kế hoạch và ba thợ Codex ngồi quanh"></picture>
+
+<br>
+
+### <a href="https://github.com/Thinh065/VanPhongAI">VanPhongAI</a>
+
+**Harness cho đội AI viết code**
+
+Claude lập kế hoạch và duyệt, nhiều thợ Codex làm song song, mỗi thợ một nhánh Git riêng. Đạt kiểm tra mới gộp, bạn đồng ý mới vào dự án.
+
+<sub>Node.js, Claude Code, Codex, Git worktree</sub>
+
+<br clear="left">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/office/thuky-toi.webp"><img src="assets/office/thuky-sang.webp" align="left" width="36%" alt="Bàn thư ký với máy quét, kệ hồ sơ và tủ giấy tờ"></picture>
+
+<br>
+
+### <a href="https://github.com/Thinh065/ThuKy">ThuKy</a>
+
+**Trợ lý giấy tờ văn phòng**
+
+Đọc hóa đơn và hợp đồng tiếng Việt, kể cả ảnh scan. Thông tin cá nhân được che ngay trên máy trước khi gọi AI.
+
+<sub>Python, FastAPI, Next.js, React, OCR, MCP, Supabase, n8n</sub>
+
+<br clear="left">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/office/trainai-toi.webp"><img src="assets/office/trainai-sang.webp" align="left" width="36%" alt="Bàn học cạnh tủ sách cao, trên tường có bảng ghi số trang"></picture>
+
+<br>
+
+### <a href="https://github.com/Thinh065/TrainAI">TrainAI</a>
+
+**Hỏi đáp trên tài liệu**
+
+Trả lời câu hỏi từ PDF tiếng Việt và ghi rõ trang nguồn. Soát cả bài thuyết trình để tìm slide nói ngược nhau.
+
+<sub>Python, Flask, RAG, ChromaDB, Gemini, MongoDB, Next.js</sub>
+
+<br clear="left">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/office/projtt-toi.webp"><img src="assets/office/projtt-sang.webp" align="left" width="36%" alt="Bàn có hai màn hình khung chat và bảng ghim giấy nhớ"></picture>
+
+<br>
+
+### <a href="https://github.com/Thinh065/ProjTT">ProjTT</a>
+
+**Chat với nhiều mô hình AI**
+
+Một khung chat cho nhiều mô hình AI, kèm bot tư vấn tuyển sinh trả lời từ tài liệu thật của trường.
+
+<sub>Node.js, Express, MongoDB, RAG, Gemini, Next.js, React</sub>
+
+<br clear="left">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/office/kurotsuki-toi.webp"><img src="assets/office/kurotsuki-sang.webp" align="left" width="36%" alt="Góc làm game với máy arcade tím, trăng khuyết và thanh kiếm pixel trên tường"></picture>
+
+<br>
+
+### <a href="https://thinh065.github.io/kurotsuki-pixel-vfx-showcase/">KuroTsuki Pixel</a>
+
+**Hiệu ứng và âm thanh cho game**
+
+Hiệu ứng pixel 64×64 khớp từng khung hình với âm thanh stereo. Bấm vào tên để chạy thử trên web, hoặc ghé <a href="https://trannhatthinh.itch.io/">cửa hàng itch.io</a>.
+
+<sub>Pixel VFX, SFX stereo, Unity, Godot, GameMaker</sub>
+
+<br clear="left">
+
+<sub>Văn phòng 3D phát triển tiếp từ <a href="https://github.com/vinaichatbot-rgb/van-phong-ao-3d">van-phong-ao-3d</a>, giấy phép MIT.</sub>

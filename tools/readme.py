@@ -1,30 +1,13 @@
-"""Sinh README.md: python tools/readme.py
-
-README là một bức tranh dài cắt thành các mảnh khít nhau. Chỉ mảnh có nút mới được gắn link; ảnh trong <picture>
-không có link thì GitHub để yên, bấm vào không chuyển trang. Bề rộng tính theo %, trùng với đường cắt lúc xuất ảnh.
-"""
-import math, pathlib
-R = pathlib.Path(__file__).parent.parent
-MOBILE = "(max-width: 600px), (min-width: 768px) and (max-width: 900px)"
-def pic(name, w, alt="", url=None):
-    pct = f"{math.floor(w * 1e6) / 1e4:g}%"
-    p = f'<picture><source media="{MOBILE}" srcset="assets/{name}-mobile.webp"><img src="assets/{name}-desk.webp" width="{pct}" align="top" alt="{alt}"></picture>'
-    return f'<a href="{url}">{p}</a>' if url else p
-G = "https://github.com/Thinh065"; SHOW = "https://thinh065.github.io/kurotsuki-pixel-vfx-showcase/"; SHOP = "https://trannhatthinh.itch.io/"
-def pair(k, left, right): return [(f"{k}1", .045), (f"{k}2", .425, *left), (f"{k}3", .06), (f"{k}4", .425, *right), (f"{k}5", .045)]
-PARTS = [
-    ("hero", 1, "Trần Nhật Thịnh, ứng dụng AI và fullstack web. Bản đồ mã nguồn dạng bộ não bằng sao, dựng từ 4.096 nút và 7.846 mối nối do graphify đọc ra. Năm vùng là năm dự án: ThuKy, TrainAI, ProjTT, VanPhongAI, KuroTsuki Pixel."),
-    ("btn-play", 1 / 3, "Chạy thử KuroTsuki", SHOW), ("btn-store", 1 / 3, "Cửa hàng itch.io", SHOP), ("btn-repos", 1 / 3, "Tất cả mã nguồn", f"{G}?tab=repositories"),
-    ("a", 1, "ThuKy, trợ lý giấy tờ văn phòng. Đọc hóa đơn và hợp đồng tiếng Việt, kể cả ảnh scan. Thông tin cá nhân được che ngay trên máy trước khi gọi AI. Python, FastAPI, Next.js, React, TypeScript, OCR, MCP, Supabase, n8n."),
-    ("b1", .045), ("b2", 5 / 12 - .045, "Xem mã nguồn ThuKy", f"{G}/ThuKy"), ("b3", 7 / 12),
-    ("c", 1, "TrainAI, hỏi đáp trên tài liệu: trả lời câu hỏi từ PDF tiếng Việt và ghi rõ trang nguồn, soát bài thuyết trình để tìm slide nói ngược nhau. ProjTT, chat với nhiều mô hình AI, kèm bot tư vấn tuyển sinh trả lời từ tài liệu thật của trường."),
-    *pair("d", ("Xem mã nguồn TrainAI", f"{G}/TrainAI"), ("Xem mã nguồn ProjTT", f"{G}/ProjTT")),
-    ("e1", .5, "VanPhongAI, harness cho đội AI viết code. Claude lập kế hoạch và duyệt, nhiều thợ Codex làm song song, mỗi thợ một nhánh Git riêng. Đạt kiểm tra mới gộp, chủ dự án đồng ý mới vào nhánh chính."),
-    ("e2", .5, "KuroTsuki Pixel, hiệu ứng pixel 64×64 khớp từng khung hình với âm thanh stereo, có sẵn bộ nạp cho Unity và Godot."),
-    *pair("f", ("Xem mã nguồn VanPhongAI", f"{G}/VanPhongAI"), ("Chạy thử KuroTsuki trên web", SHOW)),
-    ("g", 1)]
-# các mảnh phải viết liền nhau: một khoảng trắng hay dấu xuống dòng cũng làm hở đường nối
-(R / "README.md").write_text(f"""<p align="center">{"".join(pic(*p) for p in PARTS)}</p>
-
-<p align="center"><sub>Ảnh chụp ứng dụng dùng dữ liệu mẫu. VanPhongAI phát triển tiếp từ <a href="https://github.com/vinaichatbot-rgb/van-phong-ao-3d">van-phong-ao-3d</a> (giấy phép MIT).</sub></p>
-""", encoding="utf8", newline="\n")
+import pathlib
+def pic(n,alt,w): return f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/office/{n}-toi.webp"><img src="assets/office/{n}-sang.webp" {w} alt="{alt}"></picture>'
+G='https://github.com/Thinh065/'; W='align="left" width="36%"'
+J=[('vanphongai','VanPhongAI',G+'VanPhongAI','Harness cho đội AI viết code','Claude lập kế hoạch và duyệt, nhiều thợ Codex làm song song, mỗi thợ một nhánh Git riêng. Đạt kiểm tra mới gộp, bạn đồng ý mới vào dự án.','Node.js, Claude Code, Codex, Git worktree','Bàn tròn có Claude áo cam đứng cạnh bảng kế hoạch và ba thợ Codex ngồi quanh'),
+('thuky','ThuKy',G+'ThuKy','Trợ lý giấy tờ văn phòng','Đọc hóa đơn và hợp đồng tiếng Việt, kể cả ảnh scan. Thông tin cá nhân được che ngay trên máy trước khi gọi AI.','Python, FastAPI, Next.js, React, OCR, MCP, Supabase, n8n','Bàn thư ký với máy quét, kệ hồ sơ và tủ giấy tờ'),
+('trainai','TrainAI',G+'TrainAI','Hỏi đáp trên tài liệu','Trả lời câu hỏi từ PDF tiếng Việt và ghi rõ trang nguồn. Soát cả bài thuyết trình để tìm slide nói ngược nhau.','Python, Flask, RAG, ChromaDB, Gemini, MongoDB, Next.js','Bàn học cạnh tủ sách cao, trên tường có bảng ghi số trang'),
+('projtt','ProjTT',G+'ProjTT','Chat với nhiều mô hình AI','Một khung chat cho nhiều mô hình AI, kèm bot tư vấn tuyển sinh trả lời từ tài liệu thật của trường.','Node.js, Express, MongoDB, RAG, Gemini, Next.js, React','Bàn có hai màn hình khung chat và bảng ghim giấy nhớ'),
+('kurotsuki','KuroTsuki Pixel','https://thinh065.github.io/kurotsuki-pixel-vfx-showcase/','Hiệu ứng và âm thanh cho game','Hiệu ứng pixel 64×64 khớp từng khung hình với âm thanh stereo. Bấm vào tên để chạy thử trên web, hoặc ghé <a href="https://trannhatthinh.itch.io/">cửa hàng itch.io</a>.','Pixel VFX, SFX stereo, Unity, Godot, GameMaker','Góc làm game với máy arcade tím, trăng khuyết và thanh kiếm pixel trên tường')]
+t=pic('phong','Trần Nhật Thịnh. Văn phòng 3D nhìn từ trên xuống: bốn bàn làm việc sát tường, một bàn tròn có bốn người, một con mèo pixel trên sàn','width="100%"')
+t+='\n\nMình làm ứng dụng AI và fullstack web. Mỗi bàn trong văn phòng này là một dự án mình đang làm, bạn có thể mở ra, xoay phòng và ghé từng bàn.\n\n<a href="https://thinh065.github.io/Thinh065/">'+pic('mo','Mở văn phòng 3D','height="52"')+'</a>\n\n<br>\n'
+for i,n,u,k,d,s,a in J: t+='\n'+pic(i,a,W)+f'\n\n<br>\n\n### <a href="{u}">{n}</a>\n\n**{k}**\n\n{d}\n\n<sub>{s}</sub>\n\n<br clear="left">\n'
+t+='\n<sub>Văn phòng 3D phát triển tiếp từ <a href="https://github.com/vinaichatbot-rgb/van-phong-ao-3d">van-phong-ao-3d</a>, giấy phép MIT.</sub>\n'
+pathlib.Path('README.md').write_text(t,encoding='utf8',newline='\n')
