@@ -3,6 +3,7 @@ import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { taoMeo } from './meo3d.js';
+import { taoMeoDi } from './meodi.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 const V = (...a) => new T.Vector3(...a), PI = Math.PI, TAU = PI * 2;
 // loại: n nhựa bóng nhẹ, k kim loại, s tự sáng, g giấy và vải
@@ -62,7 +63,7 @@ export function taoMoHinh({ scene, R, U, CHO, DA, nhe }) {
   // nắng (ban đêm thành ánh trăng), ánh trời, đèn trong phòng: chỉ các mô hình này dùng, căn phòng đã tính sẵn ánh sáng
   const nang = new T.DirectionalLight(0xffffff, 1), huong = V(.62, -.42, .82).normalize(), troi = new T.HemisphereLight(0xffffff, 0xffffff, 1), den = new T.PointLight('#ffb46a', 0, 0, 1.4); troi.position.set(0, 0, 1); den.position.set(1.9, -2.2, 3.3); nang.position.copy(huong).multiplyScalar(16); g0.add(nang, nang.target, troi, den);
   if (bong) { R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; nang.castShadow = true; nang.shadow.mapSize.set(2048, 2048); Object.assign(nang.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 32 }); nang.shadow.bias = -.0006; nang.shadow.normalBias = .02; nang.shadow.radius = 2.2; nang.shadow.camera.up.set(0, 0, 1); }
-  const hung = []; const nen = (geo, x, y, z, op) => { const m = new T.Mesh(geo, new T.ShadowMaterial({ opacity: op, transparent: true, depthWrite: false })); m.position.set(x, y, z); m.receiveShadow = true; m.renderOrder = 3; m.userData.op = op; g0.add(m); hung.push(m); };
+  const hung = []; const nen = (geo, x, y, z, op) => { const m = new T.Mesh(geo, new T.ShadowMaterial({ opacity: op, transparent: true, depthWrite: false })); m.position.set(x, y, z); m.receiveShadow = true; m.renderOrder = 3; m.userData.op = op; g0.add(m); hung.push(m); return m; };
   if (bong) { nen(new T.CircleGeometry(1.20, 48), .84, -.62, .775, .34); nen(new T.CircleGeometry(.56, 40), CHO.rofa.g[0], CHO.rofa.g[1], .455, .34); }
   // bóng tiếp xúc dưới chân, có cả trên máy yếu
   const bt = new T.ShaderMaterial({ transparent: true, depthWrite: false, toneMapped: false, uniforms: { k: { value: 1 } }, vertexShader: 'out vec2 u; void main(){ u = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'in vec2 u; uniform float k; void main(){ float d = clamp(1. - length(u), 0., 1.); gl_FragColor = vec4(.05, .03, .02, d * d * (3. - 2. * d) * .62 * k); }' });
@@ -73,7 +74,7 @@ export function taoMoHinh({ scene, R, U, CHO, DA, nhe }) {
   });
   const bat = x => x >= 1 ? 1 : x <= 0 ? 0 : 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2, m0 = V(), trang = V(.42, .55, 1.0);
   return {
-    g: g0,
+    g: g0, thaMeo: (LO, om, z0) => taoMeoDi({ cha: g0, chat: M.n, bong, bt, nen: bong ? nen : null, LO, om, z0 }),
     buoc(t, K, Hv, dem, calm) {
       g0.visible = K.some(k => k > .001); if (!g0.visible) return; const n = dem, d = 1 - n, m1 = Math.min(1, Math.max(0, (n - .12) / .58)), ks = m1 * m1 * (3 - 2 * m1);
       const sun = U.uSun.value, am = U.uAmb.value, rm = U.uRm.value; m0.copy(sun).multiplyScalar(d * .92).addScaledVector(trang, n * .55); const l = Math.max(m0.x, m0.y, m0.z, .001); nang.color.setRGB(m0.x / l, m0.y / l, m0.z / l); nang.intensity = l; troi.color.setRGB(.80 * am.x * d + .16 * n, .92 * am.y * d + .20 * n, 1.05 * am.z * d + .42 * n); troi.groundColor.setRGB(.62 * rm.x * d + .30 * n, .50 * rm.y * d + .17 * n, .38 * rm.z * d + .10 * n); troi.intensity = 1.18; den.intensity = 17 * ks; for (const k of 'nkgv') M[k].envMapIntensity = (.30 * d + .15 * n) * (k === 'k' ? 2.2 : 1); for (const h of hung) h.material.opacity = h.userData.op * (d + .5 * n);

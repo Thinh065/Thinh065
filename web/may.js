@@ -21,7 +21,7 @@ export function taoMay({ scene, cam, R, hop: h0, tone, nhe, calm, U }) {
   h0.addEventListener('pointerover', nhan); h0.addEventListener('pointerout', e => { if (!e.relatedTarget?.closest?.('#may [data-may]')) roi(e.target.closest('.mh-them') ? 250 : 1400); }); h0.addEventListener('focusin', nhan); h0.addEventListener('focusout', () => roi(200));
   const v = V();
   return {
-    get hien() { return bat; }, get k() { return k; }, get re() { return re; }, chung,
+    get hien() { return bat; }, g: mh.g, thaMeo: (...a) => mh.thaMeo(...a), get k() { return k; }, get re() { return re; }, chung,
     // vung: phần màn hình trống [x0, y0, x1, y1]; trả về khoảng dành cho căn phòng, chừa chỗ cho hình nổi trên đỉnh tường
     sap(w, h, [x0, y0, x1, y1]) { W = w; H = h; const nho = x1 - x0 < 640; h0.classList.toggle('nho', nho); h0.classList.toggle('gon', !nho && (h < 760 || w < 1280)); return [x0, y0 + (y1 - y0) * (nho ? .17 : .165), x1, y1]; },
     bat(on) { bat = on; h0.hidden = false; }, ghim(id) { ghim = id; doi(); }, ro(id) { clearTimeout(cho0); re = o = id; loc = null; doi(); }, tam: id => the[id],

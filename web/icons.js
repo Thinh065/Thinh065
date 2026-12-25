@@ -9,6 +9,7 @@ export const I = {
   rofa: s('<rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M8.5 7.5V5h7v2.5M3 12.5h18M12 11.5v2"/>'), lock: s('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'),
   globe: s('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/>'),
   thu: s('<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7.5 8 6 8-6"/>'), x: s('<path d="M6 6l12 12M18 6 6 18"/>'),
+  sao: s('<path d="M5 18 9 9l7 3 3-7M9 9 5 5M16 12l1 7"/><circle cx="9" cy="9" r="1.7" fill="currentColor"/><circle cx="16" cy="12" r="1.7" fill="currentColor"/><circle cx="5" cy="18" r="1.3" fill="currentColor"/><circle cx="19" cy="5" r="1.3" fill="currentColor"/>'),
   sodo: s('<circle cx="6" cy="6.5" r="2.6"/><circle cx="18" cy="9" r="2.6"/><circle cx="9.5" cy="18" r="2.6"/><path d="m8.5 7 6.9 1.4M6.9 9l1.8 6.5M16.4 11.1l-5.1 5"/>'),
   home: s('<path d="M4 11.5 12 4l8 7.5M6 10v10h12V10"/>'), back: s('<path d="M19 12H5M11 6l-6 6 6 6"/>'), next: s('<path d="M5 12h14M13 6l6 6-6 6"/>'),
   plus: s('<path d="M12 5v14M5 12h14"/>'), minus: s('<path d="M5 12h14"/>'), left: s('<path d="M4 5v5h5"/><path d="M4.6 10A8 8 0 1 1 4 13.5"/>'), right: s('<path d="M20 5v5h-5"/><path d="M19.4 10A8 8 0 1 0 20 13.5"/>'),

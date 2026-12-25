@@ -1,0 +1,39 @@
+// Mèo pixel khối vuông đi lại trong phòng: bốn chân bước thật, có bóng dưới sàn, đi ra sau bàn ghế thì bị che. Vị trí là hàm của thời gian nên quay phim lặp được.
+import * as T from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+const O = .043, C = { O: '#4a2c1b', F: '#f0983a', S: '#bd5f1c', P: '#f2a596', E: '#1d130f', H: '#ffffff', B: '#f2896b', W: '#fff0d8', R: '#d8432a', Y: '#ffd05c' };
+const MAT = ['.FFFFFFFF.', 'FFFSFFSFFF', 'FSFSFFSFSF', 'FFFFFFFFFF', 'FEHFFFFEHF', 'FEEFFFFEEF', 'FBFWPPWFBF', '.FFWWWWFF.']; // mặt nhìn thẳng, trên xuống dưới
+const dam = h => { const c = new T.Color(h), l = .30 * c.r + .59 * c.g + .11 * c.b, q = l > .06 ? 1.42 : 1.1, m = v => Math.min(1, Math.max(.004, l + (v - l) * q)) * (l > .06 ? .95 : 1.1); return new T.Color(m(c.r), m(c.g), m(c.b)); }; // đậm hơn một chút vì ánh sáng trong phòng làm nhạt màu
+const oGoc = new RoundedBoxGeometry(O * .995, O * .995, O * .995, 1, .005).toNonIndexed(); oGoc.deleteAttribute('uv');
+function khoiO(o) { // o: { 'x,y,z': màu }, chỉ giữ ô lộ ra ngoài
+  const co = new Set(Object.keys(o)), ds = []; for (const k of co) { const [x, y, z] = k.split(',').map(Number); if ([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].every(d => co.has([x + d[0], y + d[1], z + d[2]].join()))) continue; const g = oGoc.clone().translate(x * O, y * O, z * O), c = dam(C[o[k]]), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new T.BufferAttribute(a, 3)); ds.push(g); } return mergeGeometries(ds);
+}
+const hop = (o, [x0, x1], [y0, y1], [z0, z1], c) => { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) { const k = typeof c === 'function' ? c(x, y, z) : c; if (k) o[[x, y, z]] = k; } return o; };
+// trục: x tới trước, y sang trái, z lên; tính theo ô
+const THAN = khoiO(hop({}, [-5, 4], [-3, 3], [0, 5], (x, y, z) => { const g = (Math.abs(y) === 3) + (z === 5) + (z === 0) + (x === -5) + (x === 4); return g > 1 ? 0 : z < 1 ? 'W' : z > 2 && [-4, -1, 2].includes(x) ? 'S' : x > 2 && Math.abs(y) < 3 && z < 4 ? 'W' : 'F'; }));
+const DAU = khoiO((() => { const o = {}; for (let x = 0; x < 7; x++) for (let j = 0; j < 8; j++) for (let i = 0; i < 10; i++) { const k = MAT[j][i]; if (k === '.' || (x === 0 && (i === 0 || i === 9 || j === 0))) continue; o[[x, 4.5 - i, 7 - j]] = x === 6 ? k : 'EHB'.includes(k) || k === 'P' ? 'F' : j < 2 && x % 3 === 1 ? 'S' : k === 'W' && x < 4 ? 'F' : k === 'S' && x < 3 ? 'F' : k; } for (const s of [1, -1]) for (let h = 0; h < 3; h++) for (let i = 0; i < 3 - h; i++) for (const x of [2, 3]) o[[x, s * (3.5 - i + (h ? -.0 : 0)), 8 + h]] = x === 3 && h < 2 && i > 0 - h && i < 2 - h && h < 1 ? 'P' : 'F'; o[[7, .5, 1]] = o[[7, -.5, 1]] = 'P'; for (const y of [1.5, .5, -.5, -1.5]) o[[7, y, 0]] = 'W'; return o; })());
+const CO = khoiO(hop(hop({}, [0, 1], [-3, 3], [0, 0], 'R'), [2, 2], [0, 0], [-1, 0], 'Y')), CHAN = khoiO(hop({}, [0, 1], [0, 1], [-4, 0], (x, y, z) => z < -2 ? 'W' : 'F'));
+const DOT = [0, 1, 2, 3, 4, 5].map(i => khoiO(hop({}, [0, 1], [0, 1], [0, 1], i > 3 ? 'S' : 'F')));
+// các chặng: [chỗ dừng, giây đứng, việc làm]; giữa hai chỗ dừng là các điểm vòng tránh bàn ghế
+const muot = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+export function taoMeoDi({ cha, chat, bong, bt, nen, LO, om, z0 = 0 }) {
+  const g = new T.Group(), than = new T.Group(), them = (geo, o = than) => { const m = new T.Mesh(geo, chat); m.castShadow = m.receiveShadow = bong; o.add(m); return m; }, nhom = (x, y, z, o = than) => { const n = new T.Group(); n.position.set(x * O, y * O, z * O); o.add(n); return n; };
+  cha.add(g); g.add(than); them(THAN); const dau = nhom(3.2, 0, 4.4); them(DAU, dau); const co = nhom(3.6, 0, 3.6); them(CO, co);
+  const chan = [[3, 1, 0], [3, -2, .5], [-4, 1, .5], [-4, -2, 0]].map(([x, y, p]) => { const n = nhom(x, y, 0); them(CHAN, n); return { n, p }; }); let c = nhom(-5, -.5, 3.4); const duoi = DOT.map(q => { them(q, c); const n = c; c = nhom(-1.35, 0, .55, c); return n; });
+  if (om) { const v = new T.Group(), q = (geo, mau) => { const h = geo.index ? geo.toNonIndexed() : geo, n = h.attributes.position.count, a = new Float32Array(n * 3), c = new T.Color(mau); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); h.setAttribute('color', new T.BufferAttribute(a, 3)); const m = new T.Mesh(h, chat); m.castShadow = m.receiveShadow = bong; v.add(m); }; q(new T.TorusGeometry(.40, .085, 14, 40).scale(1.12, 1, .9).translate(0, 0, .075), '#3f8f8a'); q(new T.CylinderGeometry(.42, .42, .05, 36).rotateX(Math.PI / 2).scale(1.08, 1, 1).translate(0, 0, .035), '#f4e3c4'); v.position.set(om[0], om[1], .004); v.rotation.z = -.82; cha.add(v); const b = new T.Mesh(new T.PlaneGeometry(1.45, 1.3), bt); b.position.set(om[0], om[1], .008); b.renderOrder = 2; cha.add(b); } // ổ mèo
+  const cb = new T.Mesh(new T.PlaneGeometry(.95, .62), bt); cb.renderOrder = 2; g.add(cb); const op = nen?.(new T.CircleGeometry(.8, 32), 0, 0, .012, .3);
+  // chia đường: cung cong kín đi qua mọi điểm, dừng ở các điểm có thời gian
+  const cv = new T.CatmullRomCurve3(LO.map(p => new T.Vector3(p[0], p[1], 0)), true, 'centripetal'), M = 1200, L = cv.getLengths(M), dai = L[M], tai = LO.map((_, i) => L[Math.round(i / LO.length * M)]), dung = LO.map((p, i) => p[2] ? { s: tai[i], giay: p[2], viec: p[3], nhin: p[4] } : 0).filter(Boolean), TONG = dung.reduce((a, d) => a + d.giay, 0), P = new T.Vector3(), Q = new T.Vector3();
+  const goc = s => { const u = ((s / dai) % 1 + 1) % 1; cv.getTangentAt(u, Q); return Math.atan2(Q.y, Q.x); };
+  const o = { g, vt: P, dai, buoc(tau, ca) { // tau: 0..1 của một vòng, ca: số giây một vòng
+    const v = dai / (ca - TONG); let t = ((tau % 1) + 1) % 1 * ca, s = 0, viec = null, w = 0, e = 0, nh = 0; t += dung[0].giay * 0; for (let i = 0; i <= dung.length; i++) { const d = dung[i], toi = d ? d.s : dai, di = (toi - s) / v; if (t < di || !d) { s += t * v; t = 0; break; } t -= di; s = toi; if (t < d.giay) { viec = d.viec; w = Math.min(muot(t / .45), muot((d.giay - t) / .45)); e = t; nh = d.nhin; break; } t -= d.giay; }
+    cv.getPointAt((s / dai) % 1, P); let h = goc(s + .12); if (viec) { let d = nh * Math.PI / 180 - h; d = Math.atan2(Math.sin(d), Math.cos(d)); h += d * w; } const buoc = s / .40 * Math.PI * 2, di = 1 - w; const nhay = viec === 'nhay' ? Math.abs(Math.sin(Math.min(1, Math.max(0, (e - .45) / 1.5)) * Math.PI * 3)) * .30 : 0;
+    const ngoi = viec === 'ngoi' || viec === 'vay' ? w : 0, th = e || s; const tren = om ? .055 * muot(1 - (Math.hypot(P.x - om[0], P.y - om[1]) - .30) / .22) : 0; g.position.set(P.x, P.y, z0 + tren); than.rotation.set(0, 0, 0); g.rotation.z = h; than.position.z = 4.5 * O + di * Math.abs(Math.sin(buoc)) * .014 + nhay - ngoi * 1.4 * O; than.rotation.y = -ngoi * .42 - (nhay ? .12 : 0); than.rotation.x = di * Math.sin(buoc) * .035;
+    chan.forEach(({ n, p }, i) => { const a = buoc + p * Math.PI * 2; n.rotation.y = -di * Math.sin(a) * .62 + (ngoi ? ngoi * (i < 2 ? .42 : -1.0) : 0) + (nhay > .02 ? (i < 2 ? -.7 : .7) : 0); n.position.z = di * Math.max(0, Math.cos(a)) * .9 * O - (i > 1 ? ngoi * -.6 * O : 0); });
+    if (viec === 'vay') { chan[1].n.rotation.y = .42 * w - w * (1.9 + .35 * Math.sin(e * 11)); chan[1].n.position.z = 1.4 * O * w; }
+    dau.rotation.set(viec ? Math.sin(e * 2.6) * .13 * w : 0, ngoi * .42 - .06 + di * Math.sin(buoc * 2) * .03 - (viec ? .10 * w : 0), viec === 'ngo' ? Math.sin(e * 2.2) * .6 * w : di * Math.sin(s * 1.7) * .22);
+    duoi.forEach((n, i) => { n.rotation.set(0, .10 + i * .05, Math.sin(th * 3.2 - i * .7) * .17); }); cb.position.z = .012; cb.scale.setScalar(1 - nhay * 1.1); if (op) op.position.set(P.x, P.y, .012);
+  } };
+  return o;
+}
