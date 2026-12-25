@@ -2,7 +2,7 @@
 import CAT from './cat.txt';
 export const MEO = { w: 48, h: 34, n: 24, ms: 110 };
 export const DUONG = ['vanphongai', 'projtt', 'thuky', 'trainai', 'kurotsuki']; // thứ tự mèo đi qua các bàn
-export const NGHE = { vanphongai: 'code', thuky: 'dau', trainai: 'doc', projtt: 'chat', kurotsuki: 'chem' };
+export const NGHE = { vanphongai: 'code', thuky: 'dau', trainai: 'doc', projtt: 'chat', kurotsuki: 'chem', rofa: 'xay' };
 const ROWS = CAT.trim().split(/\s+/), OX = 13, OY = 12;
 const C = { O: '#3d2618', F: '#ec9a3f', S: '#b85d1b', P: '#f2a596', E: '#211713', H: '#ffffff', B: '#f0876a', W: '#fff1da', C: '#ffffff', K: '#8f2513', R: '#d8472c', M: '#9a7657' };
 const GLYPH = { '<': ['..#', '.#.', '#..', '.#.', '..#'], '/': ['..#', '..#', '.#.', '#..', '#..'], '>': ['#..', '.#.', '..#', '.#.', '#..'], ok: ['......#', '.....##', '#...##.', '##.##..', '.###...', '..#....'], '?': ['.##.', '#..#', '..#.', '....', '..#.'], '!': ['##', '##', '##', '..', '##'], tim: ['.#.#.', '#####', '#####', '.###.', '..#..'] };
@@ -20,6 +20,9 @@ export function meo(g, job, f, dark) {
     const cs = Math.cos(goc * Math.PI / 180), sn = -Math.sin(goc * Math.PI / 180), lop = (e, f) => { for (let y = -12; y < 22; y++) for (let x = -13; x < 35; x++) { const u = (x - px) * cs + (y - py) * sn, v = -(x - px) * sn + (y - py) * cs, k = f(u, v, e); if (k) p(x, y, 1, 1, k); } };
     lop(1, (u, v) => (u > 3 && u < dai + 1 && Math.abs(v) < 2.1 - Math.max(0, u - dai + 2) * .6) || (u > 1.6 && u < 5.2 && Math.abs(v) < 4) || (u > -5 && u < 3 && Math.abs(v) < 1.6) ? C.O : 0);
     lop(0, (u, v) => u > 2.5 && u < 4.4 && Math.abs(v) < 3 ? '#ffd05c' : u >= 4.4 && u < dai && Math.abs(v) < 1.1 - Math.max(0, u - dai + 2) * .3 ? (v < 0 ? '#ffffff' : '#cfdcf0') : u > -4 && u <= 2.5 && Math.abs(v) < .7 ? '#7a4b28' : 0);
+  };
+  const bua = (px, py, goc) => { // búa cầm ở (px, py)
+    const cs = Math.cos(goc * Math.PI / 180), sn = -Math.sin(goc * Math.PI / 180); for (const e of [1, 0]) for (let y = -12; y < 22; y++) for (let x = -13; x < 20; x++) { const u = (x - px) * cs + (y - py) * sn, v = Math.abs(-(x - px) * sn + (y - py) * cs); if (u > 4.5 - e && u < 8.5 + e && v < 3.4 + e) p(x, y, 1, 1, e ? C.O : u > 7 ? '#dfe5ee' : '#9aa6b8'); else if (u > -3 - e && u < 6 && v < .7 + e) p(x, y, 1, 1, e ? C.O : '#a8743f'); }
   };
   const hop = job === 'tim' ? [0, 1, -2, -5, -7, -8, -7, -5, -2, 1, 0, 0][f % 12] : 0, tho = !hop && f % 12 > 5 ? 1 : 0, vui = job === 'tim' || (job === 'chao' && f > 6 && f < 18) || (job === 'code' && f > 17), nhay = !vui && (f === 3 || f === 4), duoi = [0, 0, 1, 1, 1, 0, 0, 0, -1, -1, -1, 0][Math.floor(f / 2) % 12];
   g.clearRect(0, 0, MEO.w, MEO.h);
@@ -60,6 +63,9 @@ export function meo(g, job, f, dark) {
     p(6, 0 + d, 9, 1, C.O); p(5, 1 + d, 11, 1, C.O); p(6, 1 + d, 9, 1, '#8f6cc9'); p(6, 2 + d, 9, 1, '#6d4bb8'); for (const x of [1, 18]) p(x, 2 + d, 2, 3, '#6d4bb8'); box(-1, 4 + d, 4, 6, '#8f6cc9'); box(18, 4 + d, 4, 6, '#8f6cc9');
     const s = f > 14; box(-13, -10, 17, 10, s ? '#6d4bb8' : '#ffffff', '#4a3185'); p(-1, -1, 3, 2, s ? '#6d4bb8' : '#ffffff'); p(1, 0, 1, 2, '#4a3185'); if (s) { p(-10, -7, 11, 1, '#fff'); if (f > 16) p(-10, -5, 9, 1, '#d9caff'); if (f > 18) p(-10, -3, 6, 1, '#fff'); } else for (let i = 0; i < 3; i++) p(-10 + i * 4, -5 - (Math.floor(f / 2) % 3 === i ? 1 : 0), 2, 2, Math.floor(f / 2) % 3 === i ? '#6d4bb8' : '#c5b3ea');
     box(7, 11, 7, 8, '#4a3185', C.O); p(8, 12, 5, 6, s ? '#cbb6ff' : '#f3eeff'); p(9, 13, 3, 1, '#8f6cc9'); p(9, 15, 2, 1, '#8f6cc9'); const a = s ? 0 : Math.floor(f / 2) % 2; ban(5, 16 - a); ban(15, 15 + a); // hai tay cầm điện thoại nhắn tin
+  } else if (job === 'xay') { // nón bảo hộ, tay cầm búa gõ xuống ở khung 5 của mỗi nhịp 8
+    p(6, -2 + d, 9, 1, C.O); p(5, -1 + d, 11, 1, C.O); p(4, 0 + d, 13, 3, C.O); p(2, 3 + d, 17, 2, C.O); p(6, -1 + d, 9, 1, '#ffd05c'); p(5, 0 + d, 11, 3, '#f5b52e'); p(3, 3 + d, 15, 1, '#ffd05c'); p(9, -1 + d, 3, 4, '#fff1b8');
+    const k = f % 8, [x, y, goc] = [[-3, 8, 95], [-3, 8, 92], [-3, 7, 80], [-3, 7, 70], [-3, 8, 125], [-2, 11, 180], [-2, 11, 180], [-3, 9, 135]][k]; bua(x, y, goc); tay(3, 13, x, y);
   } else if (job === 'chem') {
     p(2, 4 + d, 17, 2, '#5b3fa3'); p(9, 4 + d, 3, 2, '#ffd05c'); const v = f % 4 > 1 ? 1 : 0; p(19, 4 + d, 3, 1, '#5b3fa3'); p(21, 3 + d + v, 3, 1, '#7a5bc4'); p(20, 6 + d - v, 3, 1, '#5b3fa3');
     const [x, y, goc, dai] = f < 6 || f > 20 ? [-5, 11 + (f % 12 > 5), 95, 15] : f < 9 ? [-3, 7, 62, 15] : f < 10 ? [-4, 8, 125, 14] : f < 11 ? [-1, 11, 178, 11] : f < 19 ? [-1, 13, 208, 12] : [-2, 12, 150, 11]; kiem(x, y, goc, dai); tay(3, 13, x, y); // giơ kiếm, vung qua đầu, chém xuống
