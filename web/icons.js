@@ -12,6 +12,7 @@ export const I = {
   sodo: s('<circle cx="6" cy="6.5" r="2.6"/><circle cx="18" cy="9" r="2.6"/><circle cx="9.5" cy="18" r="2.6"/><path d="m8.5 7 6.9 1.4M6.9 9l1.8 6.5M16.4 11.1l-5.1 5"/>'),
   home: s('<path d="M4 11.5 12 4l8 7.5M6 10v10h12V10"/>'), back: s('<path d="M19 12H5M11 6l-6 6 6 6"/>'), next: s('<path d="M5 12h14M13 6l6 6-6 6"/>'),
   plus: s('<path d="M12 5v14M5 12h14"/>'), minus: s('<path d="M5 12h14"/>'), left: s('<path d="M4 5v5h5"/><path d="M4.6 10A8 8 0 1 1 4 13.5"/>'), right: s('<path d="M20 5v5h-5"/><path d="M19.4 10A8 8 0 1 0 20 13.5"/>'),
+  gio: s('<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.4 2"/>'), sang: s('<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v5M9.5 6.3 12 4l2.5 2.3M4.6 11.6l1.6 1.2M19.4 11.6l-1.6 1.2"/>'), chieu: s('<path d="M7 15a5 5 0 0 1 10 0Z" fill="currentColor"/><path d="M3 15h18M7 18.5h10M10 21.5h4M12 4.5v2.5M4.9 7.9l1.7 1.6M19.1 7.9l-1.7 1.6"/>'),
   sun: s('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>'), moon: s('<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5Z"/>'),
   cat: s(`<path d="M4.8 9.2 5.6 3.8l4.1 2.9a7.6 7.6 0 0 1 4.6 0l4.1-2.9.8 5.4a7.3 7.3 0 0 1-14.4 0Z"/>${eyes}<path d="m12 15.8-1.9 2.9L12 21l1.9-2.3Z" fill="currentColor" stroke="none"/>`),
   play: s('<path d="M7 4.5v15l12-7.5Z"/>'), stop: s('<rect x="6" y="6" width="12" height="12" rx="1.5"/>'), screen: s('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/>'),
