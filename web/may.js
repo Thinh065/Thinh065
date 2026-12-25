@@ -27,7 +27,7 @@ export function taoMay({ scene, cam, R, hop: h0, tone, nhe, calm, U }) {
     bat(on) { bat = on; h0.hidden = false; }, ghim(id) { ghim = id; doi(); }, ro(id) { clearTimeout(cho0); re = o = id; loc = null; doi(); }, tam: id => the[id],
     giam() { if (!R.shadowMap.autoUpdate) return false; R.shadowMap.autoUpdate = false; return true; },
     noi: CHO,
-    cho(id) { const t = the[id]; if (id === 'rofa') return [t.x, t.ny + 50]; if (!t || !['kurotsuki', 'trainai', 'projtt'].includes(id)) return [toi.offsetLeft + 52, toi.offsetTop + toi.offsetHeight + 104]; return [t.x, t.ny]; },
+    cho(id) { const t = the[id]; if (id === 'rofa') return [t.x, t.ny + 50]; if (!t || !['kurotsuki', 'trainai', 'projtt'].includes(id)) return [toi.offsetLeft + 52, toi.offsetTop + toi.offsetHeight + 104 + (id ? 50 : 0)]; return [t.x + (id === 'kurotsuki' ? 28 : 0), t.ny]; },
     // an: đang đứng ở một bàn thì các mô hình thu lại cho thoáng
     buoc(t, dt, dem, an) {
       const dich = bat && !an ? 1 : 0; k = calm ? dich : clamp(k + Math.sign(dich - k) * dt / (dich ? 1.6 : .5), 0, 1); h0.classList.toggle('mo', k > .55 && !!dich);
