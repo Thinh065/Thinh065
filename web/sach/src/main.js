@@ -70,6 +70,9 @@ function duongTo(i, a) {                                                        
 // một khúc của đường cong, từ u0 tới u1
 function khucP(P, u0, u1) { const K = new Float32Array(NP * 4); for (let i = 0; i < NP; i++) { const f = (u0 + (u1 - u0) * i / (NP - 1)) * (NP - 1), a = Math.min(NP - 2, Math.floor(f)), t = f - a; for (let j = 0; j < 4; j++) K[i * 4 + j] = tron(P[a * 4 + j], P[a * 4 + 4 + j], t); } return K; }
 const phangP = (H, g, w) => cong(H[0], H[1], w, () => g);
+// sổ mở thì bìa và trang uốn như sổ da thật: gập ở hai bản lề, phồng nhẹ rồi võng dần về hai mép; nắn luôn pháp tuyến cho ánh sáng ăn theo
+const VONG = 150, GAP = .7;
+function uon(P, h) { for (let i = 0; i < NP; i++) { const x = P[i * 4], d = Math.max(0, Math.abs(x) - HB) / WC; P[i * 4 + 1] += h * (GAP * d - (1 + GAP) * d * d); P[i * 4 + 2] -= h * (GAP - 2 * (1 + GAP) * d) / WC * (d ? Math.sign(x) : 0) * P[i * 4 + 3]; } }
 function lapVat() {
   khungSo(); const v = [], { A, e, fi, be } = B, da = { kim: .1 }, toiS = e * .9, H0 = [HB, 0];
   // bìa sau, bìa trước, gáy. Gáy cuộn tròn ra ngoài, lên vai sách rồi lõm xuống ở rãnh bản lề
@@ -85,7 +88,7 @@ function lapVat() {
   const Pv = cong(sau[0], sau[1], Lt, u => { const x = u * Lt; return x < La ? be - vai((1 - x / La) * r0) + PI : x < La + LG ? PI / 2 + B.t + cg * (1 - 2 * (x - La) / LG) : fi + vai((x - La - LG) / La * r0); });
   daNoi(sau, 's', A3.lungSau, A3.noiLung, WC, Rb, lo); daNoi(truoc, 't', A3.bia, A3.noiBia, WC, Rb, hien);
   for (const [P, anh, noi, m, c] of [[Ps, A3.lungSau, A3.noiLung, -1, lo], [Pt, A3.bia, A3.noiBia, 1, hien]]) if (c) v.push({ ...Y, P, mat: A3.vienBia, anh, noi, coNoi: 0, nang: m * CAOB, R: [BOV, 0, 1, 1], koBong: 1, mau: [.84, .8, .76] });
-  daNoi(Pv, 't', lo ? A3.gayNgoai : A3.gayTron, A3.noiGay, Lt, [0, 0, 1, 1], hien, { y0: -HC + 4.4, y1: HC - 4.4 });
+  daNoi(Pv, 't', A < .5 && e < .5 ? A3.gayDong : A3.gayNgoai, A3.noiGay, Lt, [0, 0, 1, 1], hien, { y0: -HC + 4.4, y1: HC - 4.4 });
   // các tờ giấy, tờ cuối là một xấp dày. Tờ nào nhấc khỏi xấp thì mỏng đúng như một tờ giấy
   B.to = []; for (let i = 0; i <= N; i++) {
     const a = i < N ? lat[i + 1].a : 0, P = duongTo(i, a), cuoi = i === N, nhac = Math.max(muot(kep(e * 3, 0, 1)), cuoi ? 0 : muot(kep(sin(PI * a) * 2.2, 0, 1))), D = tron(cuoi ? BX / 2 : DAY, MONG, nhac), y = { y0: -HT, y1: HT, day: D, toi: toiS }, f = trang[i * 2], b = trang[i * 2 + 1], vt = NH / CH; B.to.push({ P, D, i });
@@ -100,6 +103,7 @@ function lapVat() {
     // nhãn nhô lên đầu trang
     if (!cuoi) { v.push({ P, y0: -HT - NHT, y1: -HT + 1, day: .7, mat: 't', anh: f.anh, R: [CAT, 0, 1, vt], toi: toiS }, { P, y0: -HT - NHT, y1: -HT + 1, day: .7, mat: 's', anh: b.anh, R: [1 - CAT, 0, 0, vt], toi: toiS, koBong: 1 }); }
   }
+  const h = B.vong = VONG * muot(kep(A, 0, 1)) * (1 - e); if (h > .5) for (const P of new Set(v.map(q => q.P))) uon(P, h);
   return v;
 }
 
@@ -182,7 +186,8 @@ const lamGi = m => { if (m.chep) return lienHe(m); if (m.k === 'hoat') { const h
 function ban(e) {
   const r = canh.getBoundingClientRect(), n = N3, X = ((e.clientX - r.left) * dpr - n.px) / n.s, Y = ((e.clientY - r.top) * dpr - n.py) / n.s, o = n.E, d = n.ve([X, Y, -MAT]); let gan = 1e9, ra = null;
   const xet = (P, D, y0, y1, f) => { for (const s of [1, -1]) for (let i = 0; i < NP - 1; i++) { const j = i * 4, x0 = P[j] + P[j + 2] * D * s, z0 = P[j + 1] + P[j + 3] * D * s, x1 = P[j + 4] + P[j + 6] * D * s, z1 = P[j + 5] + P[j + 7] * D * s, ex = x1 - x0, ez = z1 - z0, m = d[0] * ez - d[2] * ex; if (Math.abs(m) < 1e-6) continue; const t = ((x0 - o[0]) * ez - (z0 - o[2]) * ex) / m, q = Math.abs(ex) > Math.abs(ez) ? (o[0] + t * d[0] - x0) / ex : (o[2] + t * d[2] - z0) / ez; if (t < .2 || t > gan || q < 0 || q > 1) continue; const y = o[1] + t * d[1]; if (y < y0 || y > y1) continue; const h = f(s, (i + q) / (NP - 1), y); if (h) { gan = t; ra = h; } } };
-  xet(phangP([HB, 0], B.be, WC), DB, -HC, HC, (s, u) => ({ bia: 1, x: HB + 400, u })); xet(phangP(B.Hf, B.fi, WC), DB, -HC, HC, (s, u) => ({ bia: 1, truoc: 1, x: B.A > .5 ? -400 : 400, u }));
+  const uonBia = P => (B.vong > .5 && uon(P, B.vong), P);
+  xet(uonBia(phangP([HB, 0], B.be, WC)), DB, -HC, HC, (s, u) => ({ bia: 1, x: HB + 400, u })); xet(uonBia(phangP(B.Hf, B.fi, WC)), DB, -HC, HC, (s, u) => ({ bia: 1, truoc: 1, x: B.A > .5 ? -400 : 400, u }));
   for (const { P, D, i } of B.to) xet(P, D, -HT - NHT, HT, (s, u, y) => { const tu = CAT + u * (1 - CAT), b = i * 2 + (s < 0 ? 1 : 0), u2 = s > 0 ? tu : 1 - tu; if (y < -HT) { const x = tu * CW; return TAI[i] != null && x > viNhan(TAI[i]) && x < viNhan(TAI[i]) + NW ? { nhan: i, to: i } : null; } if (b >= TRANG.length) return { bia: 1, to: i, x: 500, u }; const X2 = u2 * CW / TS, Y2 = (y + HT) / (2 * HT) * CB / TS; return { b, to: i, x: X2, y: Y2, m: trung(b, X2, Y2) }; });
   return ra;
 }
@@ -269,8 +274,8 @@ function dungVatLieu() {
   A3.trongTruoc = k3.nap(ve2(950, 1320, x => { x.save(); x.translate(950, 0); x.scale(-1, 1); x.drawImage(trong, 0, 0); x.restore(); x.translate(480, 560); x.rotate(-.01); x.shadowColor = 'rgba(50,28,10,.45)'; x.shadowBlur = 12; x.shadowOffsetY = 4; veNhanSach(x, TEN); }));
   // lòng gáy: giấy lót chạy liền từ bìa này qua bìa kia như sách thật, sâu vào trong thì tối dần
   A3.gayTrong = k3.nap(ve2(128, bh, x => { x.drawImage(trong, 140, 0, 20, bh, 0, 0, 64, bh); x.translate(128, 0); x.scale(-1, 1); x.drawImage(trong, 140, 0, 20, bh, 0, 0, 64, bh); x.setTransform(1, 0, 0, 1, 0, 0); const q = x.createLinearGradient(0, 0, 128, 0); for (const [u, o] of [[0, 0], [.14, .1], [.3, .55], [.5, .75], [.7, .55], [.86, .1], [1, 0]]) q.addColorStop(u, `rgba(30,15,5,${o})`); x.globalCompositeOperation = 'source-atop'; x.fillStyle = q; x.fillRect(0, 0, 128, bh); }));
-  // gáy da: tranh và độ cao vẽ sẵn (noi-bia.py), ở đây dập thêm tên sách
-  A3.gayTron = k3.nap(kho.gay); A3.gayNgoai = k3.nap(ve2(730, 2300, x => { x.drawImage(kho.gay, 0, 0); x.translate(365, 1150); x.rotate(PI / 2); x.textAlign = 'center'; x.textBaseline = 'middle'; for (const [t, f, y] of [['Portfolio', '400 96px "Alfa Slab One"', -26], [TEN, '700 50px Bitter', 52]]) { x.font = f; x.fillStyle = 'rgba(20,8,2,.75)'; x.fillText(t, -2, y + 3); x.fillStyle = 'rgba(255,214,150,.35)'; x.fillText(t, 1.5, y - 2); x.fillStyle = '#cf9f4e'; x.fillText(t, 0, y); } }));
+  // gáy da: tranh và độ cao vẽ sẵn (noi-bia.py), ở đây dập thêm tên sách. Sổ đóng thì dập lệch về bìa trước để đứng thẳng vẫn đọc được
+  const gayDap = lech => k3.nap(ve2(730, 2300, x => { x.drawImage(kho.gay, 0, 0); x.translate(365 + lech, 1150); x.rotate(PI / 2); x.textAlign = 'center'; x.textBaseline = 'middle'; for (const [t, f, y] of [['Portfolio', '400 96px "Alfa Slab One"', -26], [TEN, '700 50px Bitter', 52]]) { x.font = f; x.fillStyle = 'rgba(20,8,2,.75)'; x.fillText(t, -2, y + 3); x.fillStyle = 'rgba(255,214,150,.35)'; x.fillText(t, 1.5, y - 2); x.fillStyle = '#cf9f4e'; x.fillText(t, 0, y); } })); A3.gayNgoai = gayDap(0); A3.gayDong = gayDap(130);
   A3.noiGay = k3.nap(kho['noi-gay'], { xam: true });
   A3.da = k3.nap(ve2(128, 512, x => { x.drawImage(da, 0, 0, da.width, da.height / 2, 0, 0, 128, 512); }), { lap: true });
   let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647; A3.canhGiay = k3.nap(ve2(64, 256, x => { x.fillStyle = '#e9d9b4'; x.fillRect(0, 0, 64, 256); for (let i = 0; i < 64; i += 4) { x.fillStyle = `rgba(${r() < .5 ? '96,70,38' : '255,248,226'},${.2 + r() * .5})`; x.fillRect(i, 0, 1.6 + r(), 256); } for (let i = 0; i < 40; i++) { x.fillStyle = `rgba(110,78,40,${r() * .2})`; x.fillRect(0, r() * 256, 64, 2 + r() * 14); } }), { lap: true });
