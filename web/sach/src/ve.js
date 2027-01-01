@@ -1,3 +1,4 @@
+import { dich } from './ngon-ngu.js';
 import { HOAT, caoHinh, dauDung } from './hoat.js';
 // Ghép ảnh thành mặt trang: giấy là ảnh chụp, hình dán và ô chữ in thẳng lên đó.
 export const NHE = matchMedia('(pointer:coarse)').matches, NHO = NHE && Math.min(innerWidth, innerHeight) < 600;      // máy cảm ứng, và máy cảm ứng màn nhỏ (điện thoại)
@@ -118,5 +119,5 @@ export function veBia(ten) {
 // nhãn sách dán ở mặt trong bìa
 export function veNhanSach(x, ten) {
   const w = 560, h = 350; x.fillStyle = '#fff4da'; x.fillRect(-w / 2, -h / 2, w, h); x.shadowColor = 'transparent'; x.globalAlpha = .4; x.drawImage(kho.to3, 200, 200, w, h, -w / 2, -h / 2, w, h); x.globalAlpha = 1; x.strokeStyle = GACH; x.lineWidth = 5; x.strokeRect(-w / 2 + 20, -h / 2 + 20, w - 40, h - 40); x.lineWidth = 1.6; x.strokeRect(-w / 2 + 30, -h / 2 + 30, w - 60, h - 60);
-  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = MUC; x.font = `400 66px ${TIEU}`; x.fillText('Portfolio', 0, -60); x.fillStyle = NAU; x.font = `700 40px ${THAN}`; x.fillText(ten, 0, 18); x.fillStyle = MUC; x.font = `600 27px ${THAN}`; x.fillText('Fullstack, ứng dụng AI', 0, 82);
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = MUC; x.font = `400 66px ${TIEU}`; x.fillText('Portfolio', 0, -60); x.fillStyle = NAU; x.font = `700 40px ${THAN}`; x.fillText(ten, 0, 18); x.fillStyle = MUC; x.font = `600 27px ${THAN}`; x.fillText(dich('Fullstack, ứng dụng AI'), 0, 82);
 }

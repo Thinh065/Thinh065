@@ -1,3 +1,4 @@
+import { TA, dich as chuTA, doiNgonNgu, dichTrang } from './ngon-ngu.js';
 // Cuốn sách bìa cứng đóng gáy: bìa, gáy và từng tờ giấy đều là tấm cong phủ ảnh vẽ, chân trang cong vào gáy như sách thật. Bộ vẽ nằm ở khoi.js.
 import { TRANG, MUC, TEN } from './noi-dung.js';
 import { NHE, RONG, xepDoi, CW, CB, CH, NH, S as TS, Q, HQ, NOI, kho, nap, tao, coHinh, veTrang, veNoi, xepTrang, veBia, veNhanSach, TO, hinhTo, veHoat, vungHoat, canvasHoat, viNhan, NW } from './ve.js';
@@ -33,10 +34,10 @@ function toi(n, m) {
 }
 let henGoi = 0, goiCu = ''; const daGoi = new Set();                                 // mỗi câu gợi ý chỉ hiện một lần
 function bao() {
-  const s = sao.d; $('#truoc').disabled = k === 0; $('#doc').textContent = s ? 'Đang xem toàn cảnh' : `${TENTRANG[k]}, ${k} trên ${N + 1}`; $('#so-trang').textContent = k ? `${k} / ${N + 1}` : 'bìa'; $('#sau').setAttribute('aria-label', k === N + 1 ? 'Hết sổ, gập lại' : 'Lật tiếp'); $('#dong span').textContent = k ? 'Đóng sổ' : 'Mở sổ';
-  $('#goi-y').textContent = s ? `kéo để xoay, ${CHUOT ? 'bấm' : 'chạm'} một trang để mở` : goc.giu ? `${CHUOT ? 'bấm' : 'chạm'} một cái để sổ quay lại ngay ngắn` : !k ? (CHUOT ? 'bấm để mở, giữ chuột trái để xoay sổ' : 'chạm để mở, nhấn giữ rồi kéo để xoay') : CHUOT && k === 1 ? 'kéo mép giấy để lật, giữ chuột ở giữa để xoay' : !CHUOT && k === 1 ? 'vuốt ngang để lật, nhấn giữ rồi kéo để xoay' : !CHUOT && k === 3 && doc ? 'chụm hai ngón tay để phóng to chữ' : tamCuon(sPh * zd) > 24 * dpr ? 'cuộn để đọc tiếp, kéo ngang để lật' : doc || !CHUOT ? 'vuốt ngang để lật, chạm vào ảnh để xem' : 'kéo mép giấy để lật, bấm vào ảnh để xem';
+  const s = sao.d; $('#truoc').disabled = k === 0; $('#doc').textContent = s ? chuTA('Đang xem toàn cảnh') : `${chuTA(TENTRANG[k])}, ${k} / ${N + 1}`; $('#so-trang').textContent = k ? `${k} / ${N + 1}` : chuTA('bìa'); $('#sau').setAttribute('aria-label', chuTA(k === N + 1 ? 'Hết sổ, gập lại' : 'Lật tiếp')); $('#dong span').textContent = chuTA(k ? 'Đóng sổ' : 'Mở sổ');
+  $('#goi-y').textContent = s ? chuTA(CHUOT ? 'kéo để xoay, bấm một trang để mở' : 'kéo để xoay, chạm một trang để mở') : goc.giu ? chuTA(CHUOT ? 'bấm một cái để sổ quay lại ngay ngắn' : 'chạm một cái để sổ quay lại ngay ngắn') : !k ? (CHUOT ? chuTA('bấm để mở, giữ chuột trái để xoay sổ') : chuTA('chạm để mở, nhấn giữ rồi kéo để xoay')) : CHUOT && k === 1 ? chuTA('kéo mép giấy để lật, giữ chuột ở giữa để xoay') : !CHUOT && k === 1 ? chuTA('vuốt ngang để lật, nhấn giữ rồi kéo để xoay') : !CHUOT && k === 3 && doc ? chuTA('chụm hai ngón tay để phóng to chữ') : tamCuon(sPh * zd) > 24 * dpr ? chuTA('cuộn để đọc tiếp, kéo ngang để lật') : doc || !CHUOT ? chuTA('vuốt ngang để lật, chạm vào ảnh để xem') : chuTA('kéo mép giấy để lật, bấm vào ảnh để xem');
   const gy = $('#goi-y'); if (!daGoi.has(gy.textContent) && document.body.classList.contains('xong')) { daGoi.add(gy.textContent); clearTimeout(henGoi); gy.classList.add('hien'); henGoi = setTimeout(() => gy.classList.remove('hien'), 4200); } else if (gy.textContent !== goiCu) gy.classList.remove('hien'); goiCu = gy.textContent;
-  $('#lat').setAttribute('aria-pressed', !s); $('#xoe').setAttribute('aria-pressed', !!s); canh.setAttribute('aria-label', `Portfolio của ${TEN}, đang ở: ${TENTRANG[k]}. Dùng phím mũi tên để lật trang`);
+  $('#lat').setAttribute('aria-pressed', !s); $('#xoe').setAttribute('aria-pressed', !!s); canh.setAttribute('aria-label', `Portfolio ${TEN}: ${chuTA(TENTRANG[k])}`);
 }
 const ngayLai = () => { if (goc.giu) { goc.giu = 0; vePhang(); } };                 // thả sổ về tư thế ngay ngắn
 const doiMat = m => { ngayLai(); mat = m; cuD = 0; bao(); day(); }, tiep = () => doc && k > 1 && mat === 't' ? doiMat('p') : toi(k > N ? 0 : k + 1), lui = () => doc && k > 1 && mat === 'p' ? doiMat('t') : toi(k - 1);
@@ -157,22 +158,24 @@ function doKhung() {
 
 /* ---------- mặt giấy ---------- */
 let mv, mn, choIn = [];                                                              // choIn: những trang còn chờ in ở nền
+// hai mặt của một lần mở xếp chữ chung: in mặt nào trước cũng phải xếp cả cặp, và chỉ in khi hình của cả hai đã về
+const capTrang = b => b ? [b - 1 | 1, (b - 1 | 1) + 1] : [0];
 function* inTrang(b) {
-  const i = b >> 1; mv ||= tao(CW * Q, CH * Q); mn ||= tao(CW * HQ, CH * HQ); b & 1 ? xepDoi(TRANG[b], TRANG[b + 1]) : b || xepTrang(TRANG[0]);
+  const i = b >> 1; mv ||= tao(CW * Q, CH * Q); mn ||= tao(CW * HQ, CH * HQ); const a = capTrang(b)[0]; a ? xepDoi(TRANG[a], TRANG[a + 1]) : xepTrang(TRANG[0]);
   yield* veTrang(mv, TRANG[b], { phai: !!(b & 1), nhan: TAI[i] != null ? [MUC[TAI[i]], TAI[i]] : null }); yield; const anh = k3.nap(mv); yield; veNoi(mn, TRANG[b]); if (trang[b].tam) k3.gl.deleteTexture(trang[b].anh); trang[b] = { anh, noi: k3.nap(mn, { xam: true }) }; yield; dungHoat(b);
 }
 const khungKe = () => new Promise(x => { requestAnimationFrame(x); setTimeout(x, 300); });
 // chỉ in khi sổ đang đứng yên và không có ngón tay nào chạm, để không làm khựng lúc lật
 const ranh = () => new Promise(r => { const t = () => yen() && !cc && !ngon.size && (sao.d ? sao.e > .99 : sao.e < .01) ? (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 300 }) : setTimeout(r, 24)) : setTimeout(t, 60); t(); });
 async function inNen(tai) {
-  let du = false; tai().then(() => du = true); const san = b => du || TRANG[b].m.every(m => !m.s || (m.k === 'hoat' ? kho.to1 && kho['da-' + (m.s === 'chao' ? 'thuky' : m.s)] && (m.s !== 'kurotsuki' || kho.vfx) : kho[m.s]));
+  let du = false; tai().then(() => du = true); const san = b => du || capTrang(b).flatMap(p => TRANG[p]?.m || []).every(m => !m.s || (m.k === 'hoat' ? kho.to1 && kho['da-' + (m.s === 'chao' ? 'thuky' : m.s)] && (m.s !== 'kurotsuki' || kho.vfx) : kho[m.s]));
   while (choIn.length) { const ds = choIn.filter(b => san(b)).sort((a, b) => Math.abs(a - k * 2 + 1.5) - Math.abs(b - k * 2 + 1.5)); if (!ds.length) { await new Promise(r => setTimeout(r, 60)); continue; } const b = ds[0]; await ranh(); let han = performance.now() + 9; for (const _ of inTrang(b)) if (performance.now() > han) { await ranh(); han = performance.now() + 9; } choIn = choIn.filter(x => x !== b); moiIn = 1; day(); }
   mv = mn = null;
 }
 let noi = null; const nhac = h => { const m = h?.m; if (noi?.m === m) return; if (!m) noi = null; else { const [w, c] = coHinh(m), x = m.x * TS / CW, y = (m.y * TS + NH) / CH; noi = { b: h.b, m, v: [x - w * TS / CW / 2, y - c * TS / CH / 2, x + w * TS / CW / 2, y + c * TS / CH / 2] }; } day(); };          // món đang trỏ vào thì sáng lên
 // email và số điện thoại: luôn copy sẵn, vì máy tính có thể không có app mail hay gọi điện
 const nhan = c => { const g = $('#goi-y'); goiCu = g.textContent = c; g.classList.add('hien'); clearTimeout(henGoi); henGoi = setTimeout(() => g.classList.remove('hien'), 3200); };
-const lienHe = async m => { const [v, t] = m.chep; try { await navigator.clipboard.writeText(v); nhan(`đã copy ${t}: ${v}`); } catch { nhan(v); } if (m.url.startsWith('mailto') || matchMedia('(pointer:coarse)').matches) location.href = m.url; };
+const lienHe = async m => { const [v, t] = m.chep; try { await navigator.clipboard.writeText(v); nhan(`${chuTA('đã copy')} ${t}: ${v}`); } catch { nhan(v); } if (m.url.startsWith('mailto') || matchMedia('(pointer:coarse)').matches) location.href = m.url; };
 const lamGi = m => { if (m.chep) return lienHe(m); if (m.k === 'hoat') { const h = [...hoat.values()].find(x => x.m === m); if (!h) return; h.dung = !h.dung; h.moi = 1; day(); } else if (m.mo) moChiTiet(m.mo, m.tep); else if (m.url) window.open(m.url, '_blank', 'noopener'); else if (m.toi) toi(m.toi, 't'); };
 
 /* ---------- chạm: bắn tia từ mắt vào cuốn sổ ---------- */
@@ -227,9 +230,13 @@ const phong = v => { zd = kep(v, zMin, 2.2); $('#nho').disabled = zd <= zMin + .
 $('#dong').onclick = () => toi(k ? 0 : 1); document.querySelectorAll('[data-mo]').forEach(b => b.onclick = () => moChiTiet(b.dataset.mo));
 document.querySelectorAll('.control-rail button').forEach(b => b.addEventListener('pointerdown', () => tieng('nut')));
 
+// đổi ngôn ngữ thì tải lại, nên nhớ trang đang xem để lật về đúng chỗ
+dichTrang(); $('#ngon span').textContent = TA ? 'Tiếng Việt' : 'English'; $('#ngon').dataset.ngan = TA ? 'VI' : 'EN'; $('#ngon').title = TA ? 'Xem bản tiếng Việt' : 'Read in English';
+$('#ngon').onclick = () => { try { sessionStorage.setItem('so-trang-dang-xem', k); } catch {} doiNgonNgu(); };
+
 /* ---------- tiếng giấy: tạo tại chỗ, không cần tệp âm thanh ---------- */
 let am = null, coTieng = true; try { coTieng = localStorage.getItem('so-dung-tieng') !== 'tat'; } catch {}
-const veTieng = () => { $('#tieng').title = coTieng ? 'Đang bật tiếng' : 'Đang tắt tiếng'; $('#tieng').setAttribute('aria-pressed', coTieng); }; veTieng();
+const veTieng = () => { $('#tieng').title = chuTA(coTieng ? 'Đang bật tiếng' : 'Đang tắt tiếng'); $('#tieng').setAttribute('aria-pressed', coTieng); }; veTieng();
 $('#tieng').onclick = () => { coTieng = !coTieng; try { localStorage.setItem('so-dung-tieng', coTieng ? 'bat' : 'tat'); } catch {} veTieng(); tieng('nut'); };
 function tieng(k2, manh) { try { phatTieng(k2, manh); } catch (e) { console.warn('không phát được tiếng', e); } }      // lỗi âm thanh không được làm sổ đứng hình
 function phatTieng(k2, manh = 2) {
@@ -274,7 +281,7 @@ function dungVatLieu() {
 /* ---------- mở màn ---------- */
 const hamAm = () => { if (coTieng && !am) try { am = new AudioContext(); } catch {} };      // dựng bộ âm thanh lúc rảnh, để cú bấm đầu tiên không phải chờ
 (async () => {
-  if (!k3) { document.body.classList.add('xong', 'khong-gl'); $('#goi-y').textContent = 'Trình duyệt này không dựng được cuốn sổ. Mời anh/chị mở các project ở hàng nút phía trên.'; return; }
+  if (!k3) { document.body.classList.add('xong', 'khong-gl'); $('#goi-y').textContent = chuTA('Trình duyệt này không dựng được cuốn sổ. Mời anh/chị mở các project ở hàng nút phía trên.'); return; }
   canh.addEventListener('webglcontextlost', e => e.preventDefault()); canh.addEventListener('webglcontextrestored', () => location.reload());
   const T = 'Portfolio Đã ở Lệch ụẫ Xin chào anh/chị ĐÃ DUYỆT HÓA ĐƠN'; const tai = ds => Promise.all([...new Set(ds)].filter(x => !kho[x]).map(x => nap(x).catch(() => console.warn('thiếu hình', x))));
   await Promise.all([document.fonts.load('400 40px "Alfa Slab One"', T), document.fonts.load('600 40px Bitter', T), document.fonts.load('700 40px Bitter', T), tai(['bia', 'lung', 'noi-bia', 'noi-lung', 'gay', 'noi-gay', 'trong', 'da', 'to0', 'to1', 'to2', 'to3'])]);
@@ -286,5 +293,6 @@ const hamAm = () => { if (coTieng && !am) try { am = new AudioContext(); } catch
   choIn = TRANG.map((_, b) => b).slice(DAU);
   // vẽ nháp vài tư thế (bị khung thật đè lên ngay) để lần mở đầu không khựng
   for (const [a, e] of [[1, 1], [1, 0]]) { sao.e = e; lat[0].a = a; goc.y = e * 2; k3.ve(lapVat(), phepNhin()); goc.y = 0; sao.e = 0; lat[0].a = 0; veHet(); await khungKe(); } hamAm(); await khungKe(); document.body.classList.add('xong'); bao(); day();
+  try { const cu = +sessionStorage.getItem('so-trang-dang-xem'); sessionStorage.removeItem('so-trang-dang-xem'); if (cu) toi(cu); } catch {}
   inNen(() => tai(['da-trainai', 'da-rofa', 'da-projtt', 'da-vanphongai', 'da-kurotsuki', ...hinhCua(TRANG), 'vfx']));
 })();

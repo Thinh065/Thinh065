@@ -5,6 +5,7 @@
 // muc: trang mở đầu mục thứ mấy trong MUC, tờ đó có tai đánh dấu
 // Bấm được khi có: mo (mở khung chi tiết của dự án; thêm tep thì mở luôn tệp mã đó), url (mở trang ngoài), toi (lật tới trang)
 // giay: 0 kẻ ô kem, 1 xanh da trời, 2 xanh lá nhạt kẻ dòng, 3 vàng bơ
+import { dichHet } from './ngon-ngu.js';
 const GH = 'https://github.com/Thinh065/', ITCH = 'https://trannhatthinh.itch.io/';
 export const LIENHE = 'https://github.com/Thinh065', EMAIL = 'trannhatthinh2004@gmail.com', DT = '0358490056';      // thông tin liên hệ hiện trên trang Contact
 export const TEN = 'Trần Nhật Thịnh';
@@ -26,9 +27,9 @@ export const DU_AN = {
     cach: ['Claude lập plan và chia thành từng task nhỏ.', 'Mỗi AI nhận một task, làm ở một branch riêng.', 'Hệ thống tự kiểm tra, chưa đạt thì trả lại.', 'Con người duyệt rồi mới merge vào bản chính.'],
     kho: ['Nhiều AI sửa cùng lúc dễ ghi đè lên nhau. Hai task đụng chung file bị chặn ngay từ lúc lập plan.', 'Mỗi tài khoản AI chỉ chạy được một việc một lúc. Task xếp hàng theo tài khoản, các hàng chạy song song.', 'Log có thể làm lộ key. Mọi chuỗi giống key đều được che trước khi hiển thị.'],
     ky: 'Node.js, zero dependency\nGit worktree, process orchestration\nClaude Code, Codex, Canvas 2D', nang: ['Thiết kế quy trình cho nhiều AI phối hợp.', 'Quản lý phiên bản bằng Git, xử lý xung đột.', 'Làm dashboard tương tác.'], ghi: 'Phần 3D office phát triển từ van-phong-ao-3d (MIT license).',
-    tep: [['lib/harness.js', 'Chia task, giao worker, check rồi mới merge', 'Orchestrator'], ['lib/agent-runner.js', 'Chạy và theo dõi AI session', 'Agent runner'], ['lib/agy-council.js', 'Nhiều AI thảo luận, dừng chờ human approve', 'AI council'], ['public/chi-huy.js', 'Dashboard hình dải ngân hà', 'Dashboard']],
+    tep: [['lib/harness.js', 'Chia task, giao worker, check rồi mới merge', 'Orchestrator'], ['lib/agent-runner.js', 'Chạy và theo dõi AI session', 'Agent runner'], ['lib/agy-council.js', 'Nhiều AI thảo luận, dừng chờ human approve', 'AI council'], ['public/chi-huy.js', 'Bảng chỉ huy các session', 'Dashboard']],
     so: [['Song song', 'nhiều AI cùng làm\nmột lúc'], ['Tự kiểm tra', 'chưa đạt\nthì làm lại'], ['Người duyệt', 'quyết định\ncuối cùng']],
-    ky2: { cach: ['Claude lập plan và chia task thành từng batch.', 'Mỗi task khai báo rõ file scope được phép sửa.', 'Mỗi Codex worker chạy trong một git worktree và branch riêng.', 'Chạy automated check trên từng branch. Pass thì merge vào integration branch rồi mới sang batch sau.', 'Fail thì trả lại kèm feedback, worker làm tiếp từ bản trước.', 'Human approve thì mới merge vào main.'], kho: ['Nhiều worker sửa cùng lúc dễ bị merge conflict. Hai task cùng batch không được chung file, trùng là bị chặn ngay từ bước planning.', 'Mỗi account Codex chỉ chạy một session một lúc. Task được xếp queue theo account, các queue chạy song song.', 'Log có thể lộ secret key. Mọi chuỗi giống key đều được mask trước khi render.'], ket: ['Dashboard', 'Session nào cần human input thì ngôi sao đó chuyển màu cam và được ưu tiên lên trước. Click vào sao để xem detail panel ngay bên cạnh.'], kien: ['Orchestrator: chia task, giao worker, check, merge branch.', 'Agent runner: theo dõi từng AI session và quota còn lại.', 'AI council: thảo luận xong thì dừng chờ human approve.', 'Web UI: read-only, lấy data thật trên máy.'] } },
+    ky2: { cach: ['Claude lập plan và chia task thành từng batch.', 'Mỗi task khai báo rõ file scope được phép sửa.', 'Mỗi Codex worker chạy trong một git worktree và branch riêng.', 'Chạy automated check trên từng branch. Pass thì merge vào integration branch rồi mới sang batch sau.', 'Fail thì trả lại kèm feedback, worker làm tiếp từ bản trước.', 'Human approve thì mới merge vào main.'], kho: ['Nhiều worker sửa cùng lúc dễ bị merge conflict. Hai task cùng batch không được chung file, trùng là bị chặn ngay từ bước planning.', 'Mỗi account Codex chỉ chạy một session một lúc. Task được xếp queue theo account, các queue chạy song song.', 'Log có thể lộ secret key. Mọi chuỗi giống key đều được mask trước khi render.'], ket: ['Dashboard', 'Session nào cần human input được đổi sang màu cam và đưa lên trước. Click vào là xem được detail panel ngay bên cạnh.'], kien: ['Orchestrator: chia task, giao worker, check, merge branch.', 'Agent runner: theo dõi từng AI session và quota còn lại.', 'AI council: thảo luận xong thì dừng chờ human approve.', 'Web UI: read-only, lấy data thật trên máy.'] } },
   thuky: { ten: 'ThuKy', loai: 'Đọc hóa đơn, hợp đồng và che thông tin cá nhân', anh: 'da-thuky', git: 'ThuKy',
     chu: 'Đọc hóa đơn GTGT và hợp đồng tiếng Việt, kể cả bản scan, rồi export ra Word, Excel hoặc JSON. Thông tin cá nhân được che ngay trên máy trước khi gửi cho AI.',
     cach: ['Đọc chữ từ PDF, bản scan thì dùng OCR.', 'Che thông tin cá nhân trước khi gọi AI.', 'AI lấy dữ liệu, hệ thống đối chiếu tiền và thuế.', 'Nhân viên duyệt lại rồi export.'],
@@ -115,3 +116,5 @@ export const TRANG = [
     { k: 'hinh', s: 'laptop', x: 620, y: 1035, w: 360, r: 4 },
     { k: 'hinh', s: 'ssd', x: 270, y: 1055, w: 150, r: -10 } ] }, 1),
 ];
+
+[DU_AN, MUC, TRANG].forEach(dichHet);
