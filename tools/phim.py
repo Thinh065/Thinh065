@@ -33,7 +33,7 @@ CHU = '''.lop{position:fixed;inset:0;z-index:50;pointer-events:none;color:var(--
 .kpi{display:flex;gap:24px;border-top:1px solid var(--border-strong);padding-top:13px}.dt .kpi{justify-content:space-between;margin-top:15px}.kpi strong{display:block;font:600 27px/1.1 var(--font-display);letter-spacing:-.045em}.dt .kpi strong{font-size:21px}.kpi span{font-size:13px}.dt .kpi span{font-size:11.5px}'''
 def dau(size, giay=24, chi=None):
     w, h, z = RONG[size]; pc = size == 'pc'; n = giay * FPS; ten = {d[0]: d[1] if pc else d[1].replace(' Pixel', '') for d in (*DA, KN)}; p1 = 'Ứng dụng AI và fullstack web. Mỗi bàn trong văn phòng này là một dự án mình đang làm.'
-    kpi = '<div class="kpi">' + ''.join(f'<div><strong>{a}</strong><span>{b}</span></div>' for a, b in (('5 bàn', 'Dự án đang làm'), ('1.000', 'Hiệu ứng pixel'), ('1.100', 'Âm thanh game'))) + '</div>'; h2 = '<h2>Trần Nhật<br>Thịnh</h2>'
+    kpi = '<div class="kpi">' + ''.join(f'<div><strong>{a}</strong><span>{b}</span></div>' for a, b in (('5 bàn', 'Dự án đang làm'), ('407', 'Hiệu ứng pixel'), ('207', 'Hiệu ứng miễn phí'))) + '</div>'; h2 = '<h2>Trần Nhật<br>Thịnh</h2>'
     trong = '<i class="mo"></i>' + ''.join(f'<b class="ten" data-id="{k}">{v}</b>' for k, v in ten.items()) + (f'<div class="chu" style="left:32px;bottom:28px;width:380px">{h2}<p>{p1}</p></div><div class="chu" style="right:32px;bottom:28px">{kpi}</div>' if pc else f'<div class="chu" style="left:18px;right:18px;top:292px">{h2}<p>{p1}</p>{kpi}</div>')
     with sync_playwright() as p:
         b, g = mo(p, w, h, z); g.add_init_script('window.__full = ' + json.dumps(dict(area=VUNG[size]))); g.goto('http://127.0.0.1:8803/office/'); g.wait_for_selector('body.ready', timeout=40000); g.add_style_tag(content=AN)

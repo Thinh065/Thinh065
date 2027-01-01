@@ -30,8 +30,8 @@ const thuky = { dai: 12, tinh: 10, ve(g, t) {
   if (quet > 0 && quet < 1) { const y = 20 + quet * 396; g.fillStyle = 'rgba(154,74,43,.16)'; g.fillRect(16, y - 40, 388, 40); g.fillStyle = DO; g.fillRect(16, y - 2, 388, 5); }
   ten(g, 410, 196, 444, 196, d(t, 4.4, 5)); may(g, 506, 196, 50, t); chu(g, 'AI chỉ thấy', 506, 282, 27, { a: 'center', n: 700 }); chu(g, 'bản đã che', 506, 316, 27, { a: 'center', n: 700 }); voi(g, sang * (1 - d(t, 5.7, 6.1)), () => to(g, tr(290, 474, sang), 130, 64, 80, () => dongKe(g, 10, 16, 44, 3, 18), .1)); ten(g, 566, 196, 596, 196, d(t, 6, 6.6));
   to(g, 614, 20, 322, 276, () => { chu(g, 'Kết quả', 20, 38, 31, { f: T }); [['Số hóa đơn', '0000891'], ['Thuế GTGT', 'khớp'], ['Tổng tiền', 'khớp']].forEach(([a, b], i) => { const y = 102 + i * 66, p = ra(t, 6.7 + i * .5, 7.1 + i * .5); g.fillStyle = 'rgba(58,42,34,.16)'; g.fillRect(16, y + 32, 290, 1.8); voi(g, p, () => { chu(g, a, 18, y, 26, { m: '#6b5340' }); chu(g, b, 268, y, 26, { a: 'right', n: 700 }); }); tich(g, 292, y, 15, kep((t - 7.1 - i * .5) / .35)); }); });
-  ['Word', 'Excel', 'JSON'].forEach((s, i) => { const p = nay(kep((t - 9 - i * .22) / .4)); if (p > 0) { g.save(); g.translate(664 + i * 111, 362); g.scale(p, p); hop(g, -50, -30, 100, 60, 9, [LAM, XA, DO][i]); chu(g, s, 0, 1, 28, { a: 'center', m: GI, n: 700 }); g.restore(); } });
-  buoc(g, t, [['Đọc bản scan', 0], ['Che thông tin', 2.8], ['AI lấy dữ liệu', 4.6], ['Kiểm tra, export', 7.1]]);
+  ['Word', 'CSV', 'JSON'].forEach((s, i) => { const p = nay(kep((t - 9 - i * .22) / .4)); if (p > 0) { g.save(); g.translate(664 + i * 111, 362); g.scale(p, p); hop(g, -50, -30, 100, 60, 9, [LAM, XA, DO][i]); chu(g, s, 0, 1, 28, { a: 'center', m: GI, n: 700 }); g.restore(); } });
+  buoc(g, t, [['Đọc bản scan', 0], ['Che thông tin', 2.8], ['Lấy dữ liệu', 4.6], ['Kiểm tra, export', 7.1]]);
 } };
 
 const vanphongai = { dai: 13, tinh: 11.4, ve(g, t) {
@@ -51,7 +51,7 @@ const trainai = { dai: 11.5, tinh: 10, ve(g, t) {
   if (tim > 0 && ket < 1) { const x = 480 + Math.min(tim, 1) * 400 - ket * 130, y = 150 + Math.sin(t * 4) * 18; voi(g, Math.min(1, tim * 8) * (1 - ket), () => { g.strokeStyle = MUC; g.lineCap = 'round'; g.lineWidth = 13; g.beginPath(); g.moveTo(x + 28, y + 28); g.lineTo(x + 56, y + 58); g.stroke(); g.lineWidth = 7; g.beginPath(); g.arc(x, y, 37, 0, 7); g.fillStyle = 'rgba(255,250,235,.45)'; g.fill(); g.stroke(); g.strokeStyle = '#c9974a'; g.lineWidth = 3; g.stroke(); }); }
   may(g, 78, 340, 46, t); const a = 'Trong 7 ngày, còn nguyên hóa đơn.'; voi(g, ra(t, 6.3, 6.7), () => { hop(g, 146, 286, 780, 98, 18, GI); chu(g, go(dich(a), (t - 6.6) / 1.5), 172, 336, 34, { n: 700 }); });
   const c = kep((t - 8.3) / .4); if (c > 0) { const s = nay(c) * (1 + Math.sin(t * 5) * .02); g.save(); g.strokeStyle = DO; g.lineWidth = 4.5; g.setLineDash([3, 11]); g.lineCap = 'round'; g.beginPath(); g.moveTo(838, 302); g.quadraticCurveTo(826, 268, tr(838, 756, c), tr(302, 244, c)); g.stroke(); g.restore(); g.save(); g.translate(838, 336); g.scale(s, s); hop(g, -66, -28, 132, 56, 28, DO); chu(g, 'trang 3', 0, 1, 29, { a: 'center', m: GI, n: 700 }); g.restore(); }
-  chu(g, 'ví dụ minh họa', 926, 418, 24, { a: 'right', m: '#7a6048' }); buoc(g, t, [['Đặt câu hỏi', 0], ['Tìm tài liệu', 2.6], ['Trả lời', 6.3], ['Dẫn đúng trang', 8.3]]);
+  chu(g, 'ví dụ minh họa', 926, 418, 24, { a: 'right', m: '#7a6048' }); buoc(g, t, [['Đặt câu hỏi', 0], ['Tìm tài liệu', 2.6], ['Trả lời', 6.3], ['Ghi số trang', 8.3]]);
 } };
 
 const projtt = { dai: 12, tinh: 10.6, ve(g, t) {

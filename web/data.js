@@ -14,6 +14,6 @@ for (const id in P) Object.assign(P[id], CHO[id]);
 export const EXP = { id: 'rofa', name: 'ROFA', time: '2 tháng thử việc', kind: 'Làm lại website công ty', role: 'Kỹ sư phát triển nền tảng số và thương mại điện tử', text: 'Làm lại giao diện trang chủ WordPress cho công ty tự động hóa công nghiệp: dựng 10 mẫu thử rồi sửa bằng PHP. Soát link cũ và chuyển hướng để đổi web mà giữ được thứ hạng trên Google.', tech: 'WordPress, PHP, WooCommerce, SEO, Search Console', go: 'https://rofa-energy.com.vn/', lock: 'Mã nguồn của công ty, không công khai.' };
 // điểm chính của từng dự án, lấy từ README của kho: các nhánh nhỏ trong sơ đồ
 export const DIEM = {
-  vanphongai: ['Chia việc, chạy song song', 'Mỗi thợ một nhánh riêng', 'Đạt kiểm tra mới gộp'], thuky: ['Che thông tin cá nhân', 'Đọc ảnh scan', 'Xuất Word, Excel'], trainai: ['Ghi rõ trang nguồn', 'Tìm slide nói ngược nhau'],
-  projtt: ['Nhiều AI trong một khung chat', 'Bot tư vấn tuyển sinh'], kurotsuki: ['1.000 hiệu ứng', '1.100 âm thanh', 'Khớp từng khung hình'], rofa: ['10 mẫu thử trang chủ', 'Soát link, chuyển hướng'],
+  vanphongai: ['Chia việc, chạy song song', 'Mỗi thợ một nhánh riêng', 'Đạt kiểm tra mới gộp'], thuky: ['Che thông tin cá nhân', 'Đọc ảnh scan', 'Xuất Word, CSV'], trainai: ['Ghi rõ trang nguồn', 'Tìm slide nói ngược nhau'],
+  projtt: ['Nhiều AI trong một khung chat', 'Bot tư vấn tuyển sinh'], kurotsuki: ['407 hiệu ứng', 'Mỗi cái một âm thanh', 'Khớp từng khung hình'], rofa: ['10 mẫu thử trang chủ', 'Soát link, chuyển hướng'],
 };
