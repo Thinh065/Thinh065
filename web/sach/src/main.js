@@ -71,12 +71,12 @@ function duongTo(i, a) {                                                        
 function khucP(P, u0, u1) { const K = new Float32Array(NP * 4); for (let i = 0; i < NP; i++) { const f = (u0 + (u1 - u0) * i / (NP - 1)) * (NP - 1), a = Math.min(NP - 2, Math.floor(f)), t = f - a; for (let j = 0; j < 4; j++) K[i * 4 + j] = tron(P[a * 4 + j], P[a * 4 + 4 + j], t); } return K; }
 const phangP = (H, g, w) => cong(H[0], H[1], w, () => g);
 // sổ mở thì bìa và trang uốn như sổ da thật: gập ở hai bản lề, phồng nhẹ rồi võng dần về hai mép; nắn luôn pháp tuyến cho ánh sáng ăn theo
-const VONG = 150, GAP = .7;
+const VONG = 150, GAP = .7, GAYMO = 1.35;          // GAYMO: nửa góc cung của gáy khi mở, gần PI/2 là tròn như nửa ống trụ
 function uon(P, h) { for (let i = 0; i < NP; i++) { const x = P[i * 4], d = Math.max(0, Math.abs(x) - HB) / WC; P[i * 4 + 1] += h * (GAP * d - (1 + GAP) * d * d); P[i * 4 + 2] -= h * (GAP - 2 * (1 + GAP) * d) / WC * (d ? Math.sign(x) : 0) * P[i * 4 + 3]; } }
 function lapVat() {
   khungSo(); const v = [], { A, e, fi, be } = B, da = { kim: .1 }, toiS = e * .9, H0 = [HB, 0];
   // bìa sau, bìa trước, gáy. Gáy cuộn tròn ra ngoài, lên vai sách rồi lõm xuống ở rãnh bản lề
-  const mo = 1 - .7 * muot(A) * (1 - e), al = .7 * mo, bt = al * VAI / (VAI + .028), vai = u => u < VAI ? al - (al + bt) * u / VAI : u < VAI + .028 ? -bt * (1 - (u - VAI) / .028) : 0, WB = WC * (1 + al * al / 6 * VAI), cg = (PI / 2 - .7) * mo;
+  const mo = 1 - .7 * muot(A) * (1 - e), al = .7 * mo, bt = al * VAI / (VAI + .028), vai = u => u < VAI ? al - (al + bt) * u / VAI : u < VAI + .028 ? -bt * (1 - (u - VAI) / .028) : 0, WB = WC * (1 + al * al / 6 * VAI), cg = tron(PI / 2 - .7, GAYMO, muot(A) * (1 - e));
   const Ps = cong(...H0, WB, u => be - vai(u)), Pt = cong(...B.Hf, WB, u => fi + vai(u)), Pg = cong(...H0, W * cg / sin(cg), u => PI / 2 + B.t + cg * (1 - 2 * u)), LG = W * cg / sin(cg), d0 = PI / 2 + B.t + cg, Pl = cong(-cos(d0) * 14 + H0[0], -sin(d0) * 14, LG + 28, u => PI / 2 + B.t + cg * (1 - 2 * kep((u * (LG + 28) - 14) / LG, 0, 1))), Y = { y0: -HC, y1: HC, day: DB };
   v.push({ ...Y, ...da, P: Ps, mat: 't', anh: A3.trongSau, R: [0, 0, 1, 1] },  { ...Y, P: Ps, mat: A3.vienBia, anh: A3.da, R: [0, 0, 1, 5], koBong: 1, mau: [.66, .62, .6] });
   // với bìa trước, hướng pháp tuyến ngược lại: mặt "t" là mặt ngoài
