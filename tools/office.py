@@ -1,7 +1,7 @@
 """blender -b -P office.py -- <thư mục tạm> <preview|bake> : dựng văn phòng, xem thử hoặc tính sẵn ánh sáng rồi xuất cho trang web."""
 import bpy, pickle, sys, json, re, pathlib, time
 HERE = pathlib.Path(__file__).parent; sys.path.insert(0, str(HERE)); from kit import *; import kit
-TMP = pathlib.Path(sys.argv[sys.argv.index('--') + 1]); MODE = sys.argv[sys.argv.index('--') + 2]; OUT = HERE.parent / 'docs'; X0, X1, Y0, Y1 = -5.4, 5.4, -4.9, 4.5; T0 = time.time()
+TMP = pathlib.Path(sys.argv[sys.argv.index('--') + 1]); MODE = sys.argv[sys.argv.index('--') + 2]; OUT = HERE.parent / 'docs/office'; X0, X1, Y0, Y1 = -5.4, 5.4, -4.9, 4.5; T0 = time.time()
 D = pickle.load(open(TMP / 'geo.pkl', 'rb')); parts, quads, lights = D['parts'], D['quads'], D['lights']
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles
 pr = bpy.context.preferences.addons['cycles'].preferences

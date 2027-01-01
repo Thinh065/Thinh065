@@ -1,5 +1,5 @@
 """Nội dung README: dùng chung cho tools/the.py (vẽ thẻ) và tools/readme.py (viết README.md)."""
-G = 'https://github.com/Thinh065/'; V = 'https://thinh065.github.io/Thinh065/'; K = 'https://thinh065.github.io/kurotsuki-pixel-vfx-showcase/'; ITCH = 'https://trannhatthinh.itch.io/'
+G = 'https://github.com/Thinh065/'; V = 'https://thinh065.github.io/Thinh065/office/'; K = 'https://thinh065.github.io/kurotsuki-pixel-vfx-showcase/'; ITCH = 'https://trannhatthinh.itch.io/'
 # id, tên, màu, tên bàn, loại, mô tả, công nghệ, nút chính (biểu tượng, chữ, chữ nhỏ, link)
 DA = [
     ('vanphongai', 'VanPhongAI', 'terra-c', 'Đội AI viết code', 'Harness kiểu swarm cho đội AI viết code', 'Cơ chế swarm như Antigravity: Claude chia việc thành từng đợt, nhiều thợ Codex làm song song, mỗi thợ một nhánh Git riêng. Đạt kiểm tra mới gộp, bạn đồng ý mới vào dự án.', 'Node.js, Claude Code, Codex, Git worktree', ('code', 'Xem mã nguồn', 'Thinh065/VanPhongAI', G + 'VanPhongAI')),

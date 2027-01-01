@@ -2,7 +2,7 @@
 import sys, json, pathlib
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np, cv2
-S = pathlib.Path(sys.argv[1]); O = pathlib.Path(__file__).parent.parent / 'docs'; (O / 'light').mkdir(exist_ok=True); m = json.loads((O / 'office.json').read_text())
+S = pathlib.Path(sys.argv[1]); O = pathlib.Path(__file__).parent.parent / 'docs/office'; (O / 'light').mkdir(exist_ok=True); m = json.loads((O / 'office.json').read_text())
 def one(k):
     a = np.load(S / f'lm_{k}.npy').astype('f4'); lum = a.max(2); hole = lum < (.012 if k.endswith('d') else .0025)  # khe giữa các mảnh và chỗ bị che kín
     if k[0] == 'a': hole |= lum < .45 * cv2.medianBlur(np.where(hole, 0, lum).astype('f4'), 5) * (cv2.dilate(hole.astype('u1'), np.ones((3, 3))) > 0)  # điểm ảnh ở mép chỉ được phủ một phần

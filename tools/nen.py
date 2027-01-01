@@ -1,10 +1,10 @@
-"""Nén docs/office.mesh: tách từng cột đỉnh, ghi chênh lệch với đỉnh trước rồi gzip. Nhỏ hơn gzip thẳng khoảng 3 lần, không mất dữ liệu.
+"""Nén docs/office/office.mesh: tách từng cột đỉnh, ghi chênh lệch với đỉnh trước rồi gzip. Nhỏ hơn gzip thẳng khoảng 3 lần, không mất dữ liệu.
 Chạy một lần sau khi xuất khối từ Blender. Bên giải nén: hàm mo() trong web/phong.js. Kèm bản ánh sáng nửa cỡ cho máy yếu."""
 import gzip, json, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
-D = Path(__file__).resolve().parent.parent / 'docs'; n = json.loads((D / 'office.json').read_text(encoding='utf8'))['verts']
+D = Path(__file__).resolve().parent.parent / 'docs/office'; n = json.loads((D / 'office.json').read_text(encoding='utf8'))['verts']
 def mat(a, b): return b''.join(((a >> 8 * i) & 255).astype('u1').tobytes() for i in range(b))
 def nen(raw):
     v = np.frombuffer(raw, '<u2', n * 12).reshape(n, 12); ix = np.frombuffer(raw, '<u4', offset=n * 24).astype('i8'); o = [b'VPN1']

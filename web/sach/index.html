@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trần Nhật Thịnh | Portfolio Fullstack, ứng dụng AI</title>
+<meta name="description" content="Portfolio của Trần Nhật Thịnh, Fullstack (frontend và backend), ứng dụng AI vào công việc, làm thành cuốn sách bìa cứng vẽ tay. Mỗi project gọn trong hai trang, có hình động minh họa sản phẩm làm được gì.">
+<meta name="theme-color" content="#050403">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238a4a26'/%3E%3Cpath d='M10 5v22M10 11h7l5 5v6' stroke='%23d8b465' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<h1 class="an">Portfolio của Trần Nhật Thịnh</h1>
+<nav class="nhanh" aria-label="Mở nhanh dự án"><button type="button" data-mo="rofa">ROFA</button><button type="button" data-mo="vanphongai">VanPhongAI</button><button type="button" data-mo="thuky">ThuKy</button><button type="button" data-mo="trainai">TrainAI</button><button type="button" data-mo="projtt">ProjTT</button><button type="button" data-mo="kurotsuki">KuroTsuki Pixel</button><a href="mailto:trannhatthinh2004@gmail.com">Email</a><a href="tel:+84358490056">Điện thoại</a></nav>
+<main class="san"><canvas id="canh" tabindex="0" role="img" aria-label="Cuốn portfolio đang đóng. Dùng phím mũi tên để lật trang"></canvas></main>
+<p class="goi-y" id="goi-y">kéo bìa hoặc bấm mở</p>
+<aside class="control-rail" aria-label="Điều khiển sổ"><i class="kinh"></i><i class="vien"></i><i class="giot"></i>
+  <div class="nhom"><button type="button" class="rail-btn rail-icon" id="truoc" aria-label="Lật về trước"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4.5L6.5 10l5.5 5.5"/></svg></button><span id="so-trang">bìa</span><button type="button" class="rail-btn rail-icon" id="sau" aria-label="Lật tiếp"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4.5l5.5 5.5L8 15.5"/></svg></button></div>
+  <i class="rail-sep"></i>
+  <div class="nhom"><button type="button" class="rail-btn" id="lat" aria-pressed="true" title="Lật từng trang"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5.2C8 3.8 5.4 3.6 2.8 4v11.2c2.6-.4 5.2-.2 7.2 1.2 2-1.4 4.6-1.6 7.2-1.2V4c-2.6-.4-5.2-.2-7.2 1.2zM10 5.2v11.2"/></svg><span>Lật trang</span></button>
+  <button type="button" class="rail-btn" id="xoe" aria-pressed="false" title="Xem mọi trang cùng lúc và xoay sổ 360 độ"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V4M10 17L4.2 5.6M10 17l5.8-11.4M10 17L2 10.5M10 17l8-6.5"/></svg><span>Toàn cảnh</span></button></div>
+  <i class="rail-sep"></i>
+  <div class="nhom doi"><button type="button" class="rail-btn rail-icon" id="nho" aria-label="Thu nhỏ"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11"/></svg></button>
+  <button type="button" class="rail-btn rail-icon" id="to" aria-label="Phóng to"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10h11M10 4.5v11"/></svg></button>
+  <button type="button" class="rail-btn" id="thang" title="Về khung nhìn ban đầu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 7.5v-4h4M16.5 7.5v-4h-4M3.5 12.5v4h4M16.5 12.5v4h-4"/></svg><span>Vừa khung</span></button></div>
+  <i class="rail-sep"></i>
+  <div class="nhom"><button type="button" class="rail-btn" id="dong" title="Mở hoặc đóng sổ"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h9.5a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5zM8 3.5v13"/></svg><span>Mở sổ</span></button>
+  <button type="button" class="rail-btn" id="tieng"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8v4h3l4 3.5v-11L6.5 8zM13.5 7.2a4 4 0 0 1 0 5.6M15.8 5a7 7 0 0 1 0 10"/></svg><span>Tiếng</span></button></div>
+</aside>
+<dialog id="chi-tiet" aria-labelledby="ct-ten"><button type="button" id="ct-dong" aria-label="Đóng"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+  <div id="ct-cuon"><div class="ct-khung"><div class="ct-nhin"><div id="ct-anh"></div><div id="ct-ma" hidden><div id="ma-dau"></div><div id="ma-than"></div></div></div><div id="ct-chu"></div></div>
+  <section id="ct-tep"><h3>Source code</h3><div id="ct-ds"></div></section></div>
+</dialog>
+<div class="an" id="doc" aria-live="polite"></div>
+<script type="module" src="/src/kinh.js"></script>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

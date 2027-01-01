@@ -1,3 +1,5 @@
 studio/
 __pycache__/
 web/anh/khung/
+web/sach/node_modules/
+web/sach/dist/

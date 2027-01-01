@@ -1,4 +1,4 @@
-"""python the.py : vẽ thẻ README từ CSS của trang (docs/vpa.css), cắt phần chân thành nút riêng để chỉ nút mới có link."""
+"""python the.py : vẽ thẻ README từ CSS của trang (docs/office/vpa.css), cắt phần chân thành nút riêng để chỉ nút mới có link."""
 import base64, io, pathlib, re, sys
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
@@ -32,12 +32,12 @@ def ve(a):
     js = js.replace('export ', '') + '''
 const cv = document.createElement('canvas'); cv.width = MEO.w; cv.height = MEO.h; window.khung = (j, d) => Array.from({ length: MEO.n }, (_, f) => (meo(cv.getContext('2d'), j, f, d), cv.toDataURL()));'''
     with sync_playwright() as p:
-        b = p.chromium.launch(channel='chrome'); g = b.new_page(viewport=dict(width=900, height=1100), device_scale_factor=2 if pc else 3); g.goto('http://127.0.0.1:8803/vpa.css')
+        b = p.chromium.launch(channel='chrome'); g = b.new_page(viewport=dict(width=900, height=1100), device_scale_factor=2 if pc else 3); g.goto('http://127.0.0.1:8803/office/vpa.css')
         def nen(i, H):  # phần vườn nằm sau thẻ i: nửa dưới của khe i nối sang nửa trên của khe i + 1, chỗ nối nằm khuất sau thẻ
             z = 2 if pc else 3; k = KHE[size]; a, b = (Image.open(R / f'web/anh/khung/nen-{j}-{size}.png') for j in (i, i + 1)); c = Image.new('RGB', (a.width, H * z)); y = (CAO + k) // 2 * z; q = a.crop((0, y, a.width, a.height)); c.paste(q, (0, 0)); t = b.crop((0, 0, b.width, (CAO - k) // 2 * z)); y0 = c.height - t.height; m = Image.new('L', t.size, 255); du = q.height - y0; assert du > 60, (size, H, du)
             dai = Image.linear_gradient('L').resize((t.width, du)); m.paste(dai, (0, 0)); c.paste(t, (0, y0), m); o = io.BytesIO(); c.save(o, 'png', compress_level=1); return uri(o.getvalue(), 'png')
         def chup(ten, tone, H, foot, than, oc, job, bg):
-            g.set_content(f'<html data-world="{"claude-dark" if dark else "folvra"}"><link rel="stylesheet" href="http://127.0.0.1:8803/vpa.css"><link rel="stylesheet" href="http://127.0.0.1:8803/style.css"><style>{CSS}</style><body><div class="w {size} {tone}" style="background-size:100% 100%"><div class="the" style="height:{H}px">{than}<div class="chan">{"".join(oc)}</div></div></div>', wait_until='networkidle')
+            g.set_content(f'<html data-world="{"claude-dark" if dark else "folvra"}"><link rel="stylesheet" href="http://127.0.0.1:8803/office/vpa.css"><link rel="stylesheet" href="http://127.0.0.1:8803/office/style.css"><style>{CSS}</style><body><div class="w {size} {tone}" style="background-size:100% 100%"><div class="the" style="height:{H}px">{than}<div class="chan">{"".join(oc)}</div></div></div>', wait_until='networkidle')
             if not pc: H = round(g.evaluate("document.querySelector('.chu').getBoundingClientRect().bottom - document.querySelector('.the').getBoundingClientRect().top")) + 16 + foot  # thẻ điện thoại cao vừa đủ chữ
             g.evaluate('([h, u]) => { document.querySelector(".the").style.height = h + "px"; document.querySelector(".w").style.backgroundImage = `url(${u})`; const i = new Image(); i.src = u; return i.decode(); }', [H, bg(H)])
             m, w0 = g.locator('#cat').bounding_box(), g.locator('.w').bounding_box(); g.add_script_tag(content='{' + js + '}'); kh = [Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGBA') for u in g.evaluate('([j, d]) => khung(j, d)', [job, dark])]
@@ -47,7 +47,7 @@ const cv = document.createElement('canvas'); cv.width = MEO.w; cv.height = MEO.h
             for j in range(k): i.crop((w * j // k, f, w * (j + 1) // k, i.height)).save(O / f'{ten}-n{j + 1}-{size}.webp', quality=90, method=5)
         for i, (id, ten, tone, ban, loai, mt, tech, nut) in enumerate([KN, *DA], -1):
             if id not in chi: continue
-            kn = id == 'rofa'; vi = f'Bàn 0{i + 1} · {ban}' if not kn else f'Kinh nghiệm · {ban}'; trai = i % 2 == 1; im = uri((R / f'docs/shots/{id}.webp').read_bytes()); bn = '' if kn else cut(f'web/anh/{id}-{n}.webp', 700); win = lambda st: f'<div class="win" style="{st}"><b><i></i><i></i><i></i><span>{ten}</span></b><img src="{im}"></div>'
+            kn = id == 'rofa'; vi = f'Bàn 0{i + 1} · {ban}' if not kn else f'Kinh nghiệm · {ban}'; trai = i % 2 == 1; im = uri((R / f'docs/office/shots/{id}.webp').read_bytes()); bn = '' if kn else cut(f'web/anh/{id}-{n}.webp', 700); win = lambda st: f'<div class="win" style="{st}"><b><i></i><i></i><i></i><span>{ten}</span></b><img src="{im}"></div>'
             chu = lambda st: f'<div class="chu" style="{st}"><span class="pin-badge"><i class="dot"></i>{vi}</span><h2>{ten}</h2><p class="loai">{loai}</p><p class="mt">{mt}</p><div class="tags">{"".join(f"""<span class="tag neutral">{t}</span>""" for t in tech.split(", "))}</div></div>'
             oc = [o(nut[0], nut[1] if pc else nut[1].replace(' trên web', ''), nut[2], 'chinh'), o('screen', *(('Xem portfolio' if not pc else 'Xem trên web portfolio', 'Mục kinh nghiệm') if kn else ('Ghé bàn này' if not pc else 'Ghé bàn này trong phòng 3D', vi)))]; wide = id in ('vanphongai', 'rofa')
             if pc:
@@ -57,7 +57,7 @@ const cv = document.createElement('canvas'); cv.width = MEO.w; cv.height = MEO.h
             chup(id, tone, H, 76 if pc else 62, than + meo, oc, NGHE[id], lambda h, i=i: nen(i + 1, h))
         if 'dau' in chi:  # dải ba nút dưới phim đầu trang, hai góc dưới bo tròn trên nền vườn
             H = 76 if pc else 92; k = KHE[size]; z = 2 if pc else 3; o0 = io.BytesIO(); a = Image.open(R / f'web/anh/khung/nen-0-{size}.png'); y = (CAO - k) // 2 * z; a.crop((0, y - H * z, a.width, y)).save(o0, 'png', compress_level=1)
-            g.set_content(f'<html data-world="folvra"><link rel="stylesheet" href="http://127.0.0.1:8803/vpa.css"><link rel="stylesheet" href="http://127.0.0.1:8803/style.css"><style>{CSS}.w{{padding:0!important}}</style><body><div class="w {size} dau" style="background:url({uri(o0.getvalue(), "png")}) 0 0/100% 100%"><div class="the" style="height:{H}px;border-radius:0 0 var(--R) var(--R)"><div class="chan" style="border:0">' + ''.join(o(k, t if pc else t.replace('web ', ''), s, 'chinh' if j == 0 else '') for j, (_, k, t, s, _u) in enumerate(DAU)) + '</div></div></div>', wait_until='networkidle'); i = Image.open(io.BytesIO(g.locator('.w').screenshot())).convert('RGB')
+            g.set_content(f'<html data-world="folvra"><link rel="stylesheet" href="http://127.0.0.1:8803/office/vpa.css"><link rel="stylesheet" href="http://127.0.0.1:8803/office/style.css"><style>{CSS}.w{{padding:0!important}}</style><body><div class="w {size} dau" style="background:url({uri(o0.getvalue(), "png")}) 0 0/100% 100%"><div class="the" style="height:{H}px;border-radius:0 0 var(--R) var(--R)"><div class="chan" style="border:0">' + ''.join(o(k, t if pc else t.replace('web ', ''), s, 'chinh' if j == 0 else '') for j, (_, k, t, s, _u) in enumerate(DAU)) + '</div></div></div>', wait_until='networkidle'); i = Image.open(io.BytesIO(g.locator('.w').screenshot())).convert('RGB')
             for j in range(3): i.crop((i.width * j // 3, 0, i.width * (j + 1) // 3, i.height)).save(O / f'dau-n{j + 1}-{size}.webp', quality=90, method=5)
         b.close()
     return size, *chi
